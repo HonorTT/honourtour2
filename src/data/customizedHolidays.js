@@ -9,6 +9,8 @@
    /customized-holidays for the rest (no dedicated pages yet).
 ========================================================= */
 
+import { withoutPausedLinks } from "../lib/features.js";
+
 export const CUSTOMIZED_HOLIDAYS_MENU = {
   indiaHolidays: {
     heading: "India Holidays",
@@ -36,14 +38,14 @@ export const CUSTOMIZED_HOLIDAYS_MENU = {
   },
   holidayServices: {
     heading: "Holiday Services",
-    items: [
+    items: withoutPausedLinks([
       { name: "Hotels", href: "/hotels" },
       { name: "Flights", href: "/flights" },
       { name: "Transfers", href: "/transport" },
       { name: "Sightseeing", href: "/customized-holidays#sightseeing" },
       { name: "Activities", href: "/customized-holidays#activities" },
       { name: "Travel Insurance", href: "/customized-holidays#travel-insurance" },
-    ],
+    ]),
   },
 };
 

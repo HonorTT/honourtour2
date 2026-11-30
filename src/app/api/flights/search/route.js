@@ -2,6 +2,7 @@ import { ok, fail, readJson } from "@/lib/travel/apiResponse";
 import { searchFlights } from "@/lib/travel/flights/search";
 import { TravelError, TravelErrorCode } from "@/lib/travel/errors";
 import { getAirports } from "@/lib/flights";
+import { FLIGHTS_ENABLED } from "@/lib/features";
 
 /* Server-side only. Supplier credentials never leave this process. */
 
@@ -27,6 +28,9 @@ async function assertDomestic(body) {
 
 export async function POST(request) {
   try {
+    if (!FLIGHTS_ENABLED) {
+      throw new TravelError(TravelErrorCode.PROVIDER_NOT_CONFIGURED, "Flight search is paused.", { expose: true });
+    }
     const body = await readJson(request);
     await assertDomestic(body);
     const result = await searchFlights(body);

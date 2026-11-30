@@ -10,12 +10,16 @@ import FlightFAQ from "@/components/flights/FlightFAQ";
 import { getAirports, getFlightRoutes } from "@/lib/flights";
 import JsonLd from "@/components/common/JsonLd";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
+import { notFound } from "next/navigation";
+import { FLIGHTS_ENABLED } from "@/lib/features";
 
 export const metadata = buildMetadata({
   title: "Flight Booking Online | Domestic Flights Across India",
   description:
     "Search and book domestic flights across India with Honor Tour & Travels. Compare airlines, timings and fares across popular routes and combine flights with holiday packages.",
   path: "/flights",
+  // Paused: keep it out of search results until the section is back.
+  noIndex: !FLIGHTS_ENABLED,
 });
 
 const faqs = [
@@ -52,6 +56,8 @@ const faqs = [
 ];
 
 export default async function FlightsPage() {
+  if (!FLIGHTS_ENABLED) notFound();
+
   const [routes, airports] = await Promise.all([getFlightRoutes(), getAirports()]);
 
   return (

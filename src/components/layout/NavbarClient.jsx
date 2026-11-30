@@ -27,8 +27,9 @@ import CustomizedHolidaysMenu from "./CustomizedHolidaysMenu";
 import { CONTACT } from "@/lib/contact";
 import { SPECIALTY_FEATURED, SPECIALTY_MORE } from "@/data/specialityTours";
 import { CUSTOMIZED_HOLIDAYS_MENU, PLAN_MY_HOLIDAY_HREF } from "@/data/customizedHolidays";
+import { withoutPausedLinks } from "@/lib/features";
 
-const links = [
+const links = withoutPausedLinks([
   { label: "India", megaMenu: "india", href: "/india" },
   { label: "Specialty Tours", megaMenu: "specialty" },
   { label: "Customized Holidays", megaMenu: "customized" },
@@ -37,10 +38,10 @@ const links = [
   { label: "Hotels", href: "/hotels" },
   { label: "Gift Cards", href: "/gift-cards" },
   { label: "Contact Us", href: "/contact" },
-];
+]);
 
 // Built per render: the India holidays list arrives already filtered for drafts.
-const buildMobileMenuLinks = (indiaHolidays) => [
+const buildMobileMenuLinks = (indiaHolidays) => withoutPausedLinks([
   { label: "Home", href: "/", icon: Home },
   { label: "India Tours", href: "/india", icon: Landmark },
   {
@@ -72,7 +73,7 @@ const buildMobileMenuLinks = (indiaHolidays) => [
   { label: "Hotels", href: "/hotels", icon: Building2 },
   { label: "Gift Cards", href: "/gift-cards", icon: Gift },
   { label: "Contact Us", href: "/contact", icon: Phone },
-];
+]);
 
 function MobileAccordionItem({ link, openIndex, index, onToggle, onNavigate, active }) {
   const Icon = link.icon;

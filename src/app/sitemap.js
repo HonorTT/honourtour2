@@ -9,6 +9,7 @@ import { getSpecialitySlugs } from "@/data/specialityTours";
 import { getDepartureCityParams } from "@/data/departureCities";
 import { getFlightRouteSlugs } from "@/lib/flights";
 import { db } from "@/lib/db";
+import { FLIGHTS_ENABLED } from "@/lib/features";
 
 /* =========================================================
    SITEMAP
@@ -41,7 +42,8 @@ const merge = (fromDb, fromFile, key) => {
 };
 
 export default async function sitemap() {
-  const flightRouteSlugs = await getFlightRouteSlugs();
+  // Paused flights are left out entirely (src/lib/features.js).
+  const flightRouteSlugs = FLIGHTS_ENABLED ? await getFlightRouteSlugs() : [];
   const [packages, transportRoutes, hotels, indiaFromDb, citiesFromDb] = await Promise.all([
     getPackageSlugs(),
     db.transportRoute.findMany({ select: { slug: true } }),
@@ -63,7 +65,7 @@ export default async function sitemap() {
     url("/india", { changeFrequency: "daily", priority: 0.9 }),
     url("/speciality-tours", { priority: 0.7 }),
     url("/customized-holidays", { priority: 0.7 }),
-    url("/flights", { changeFrequency: "daily", priority: 0.8 }),
+    ...(FLIGHTS_ENABLED ? [url("/flights", { changeFrequency: "daily", priority: 0.8 })] : []),
     url("/transport", { priority: 0.7 }),
     url("/gift-cards", { priority: 0.6 }),
     url("/contact", { priority: 0.6 }),

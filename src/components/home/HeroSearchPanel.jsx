@@ -16,12 +16,14 @@ import { Briefcase, Bus, CalendarDays, Hotel, MapPin, Plane, Search, UserRound }
    does not invent a search backend.
 ========================================================= */
 
-const TABS = [
+import { withoutPausedLinks } from "@/lib/features";
+
+const TABS = withoutPausedLinks([
   { key: "packages", label: "Holiday Packages", icon: Briefcase },
   { key: "flights", label: "Flights", icon: Plane, href: "/flights" },
   { key: "hotels", label: "Hotels", icon: Hotel, href: "/hotels" },
   { key: "transport", label: "Transport", icon: Bus, href: "/transport" },
-];
+]);
 
 const ADULTS = ["1", "2", "3", "4", "5", "6"];
 const CHILDREN = ["0", "1", "2", "3", "4"];

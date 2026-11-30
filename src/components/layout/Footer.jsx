@@ -12,6 +12,8 @@ import { BUILT_BY, CONTACT } from "@/lib/contact";
    the old footer was mostly href="#".
 ========================================================= */
 
+import { withoutPausedLinks } from "@/lib/features";
+
 const COLUMNS = [
   {
     heading: "Tours",
@@ -28,7 +30,7 @@ const COLUMNS = [
       { label: "Hotels", href: "/hotels" },
       { label: "Transport", href: "/transport" },
       { label: "Gift Cards", href: "/gift-cards" },
-    ],
+    ].filter((link) => withoutPausedLinks([link]).length),
   },
   {
     heading: "Company",

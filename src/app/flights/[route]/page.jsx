@@ -14,14 +14,16 @@ import { getAirports, getFlightRoute, getFlightRouteSlugs } from "@/lib/flights"
 import { db } from "@/lib/db";
 import JsonLd from "@/components/common/JsonLd";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
+import { FLIGHTS_ENABLED } from "@/lib/features";
 
 export async function generateStaticParams() {
+  if (!FLIGHTS_ENABLED) return [];
   return getFlightRouteSlugs();
 }
 
 export async function generateMetadata({ params }) {
   const { route: slug } = await params;
-  const route = await getFlightRoute(slug);
+  const route = FLIGHTS_ENABLED ? await getFlightRoute(slug) : null;
 
   if (!route) {
     return buildMetadata({
@@ -40,6 +42,8 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function FlightRoutePage({ params }) {
+  if (!FLIGHTS_ENABLED) notFound();
+
   const { route: slug } = await params;
   const route = await getFlightRoute(slug);
 
