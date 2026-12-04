@@ -1,6 +1,7 @@
 import { Geist } from "next/font/google";
 import "./globals.css";
 import EnquiryModal from "@/components/common/EnquiryModal";
+import { GoogleTagManagerNoScript, GoogleTagManagerScript } from "@/components/common/GoogleTagManager";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, DEFAULT_KEYWORDS } from "@/lib/seo";
 
 const geistSans = Geist({
@@ -48,6 +49,8 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} h-full antialiased`}
      data-scroll-behavior="smooth">
       <body className="min-h-full flex flex-col">
+        <GoogleTagManagerNoScript />
+        <GoogleTagManagerScript />
         {children}
         <EnquiryModal />
       </body>
