@@ -2,7 +2,8 @@ import Script from "next/script";
 
 /* =========================================================
    GOOGLE TAG MANAGER
-   Container GTM-NJ8CTNSD, loaded on every page from the root
+   Container GTM-5V98JT39 (the HONOR TOUR AND TRAVELS account),
+   loaded on every page from the root
    layout. Tags, Analytics and conversion tracking are managed
    in the GTM dashboard, not in this code.
 
@@ -11,7 +12,7 @@ import Script from "next/script";
    covers visitors with JavaScript switched off.
 ========================================================= */
 
-export const GTM_ID = "GTM-NJ8CTNSD";
+export const GTM_ID = "GTM-5V98JT39";
 
 export function GoogleTagManagerScript() {
   return (
