@@ -1,6 +1,7 @@
 import { db } from "./db.js";
 import { isDraftedPlace } from "@/data/draftFilter";
 import { getDraftDestinations } from "./destinationStatus.js";
+import { getIndiaLinker, placeHref } from "./destinationLinks.js";
 
 /* =========================================================
    /india PAGE CONTENT
@@ -26,7 +27,8 @@ function groupBy(rows, key, pick) {
 const CITY_GROUPS = new Set(["city", "state"]);
 
 export async function getIndiaContent() {
-  const [drafts, zoneCardRows, tileRows, interests, durations, blogs, reviews, faqs] = await Promise.all([
+  const [link, drafts, zoneCardRows, tileRows, interests, durations, blogs, reviews, faqs] = await Promise.all([
+    getIndiaLinker(),
     getDraftDestinations(),
     db.indiaZoneCard.findMany(byOrder),
     db.indiaExploreTile.findMany(byOrder),
@@ -43,7 +45,7 @@ export async function getIndiaContent() {
   const tiles = tileRows.filter((row) => !isDraftedPlace({ name: row.name }, drafts));
 
   // the tile components call the gradient `style`; the collection stores `visual`
-  const asTile = ({ name, tours, visual, image }) => ({ name, tours, style: visual, image });
+  const asTile = ({ name, tours, visual, image }) => ({ name, tours, style: visual, image, href: link(placeHref(name)) });
 
   return {
     zones: groupBy(zoneCards, "region", ({ name, tours, visual, image }) => ({
@@ -51,10 +53,11 @@ export async function getIndiaContent() {
       tours,
       visual,
       image,
+      href: link(placeHref(String(name).replace(/\s*Tour Packages\s*$/i, ""))),
     })),
     cityTiles: groupBy(tiles.filter((t) => CITY_GROUPS.has(t.group)), "group", asTile),
     seasonTiles: groupBy(tiles.filter((t) => !CITY_GROUPS.has(t.group)), "group", asTile),
-    interests,
+    interests: interests.map((item) => (item.isDestinationLink ? { ...item, href: link(`/india/${item.slug}`) } : item)),
     durations,
     blogs,
     reviews,

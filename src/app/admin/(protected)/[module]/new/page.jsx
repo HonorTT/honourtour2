@@ -40,6 +40,8 @@ export default async function AdminModuleNewPage({ params }) {
           moduleConfig={moduleConfig}
           action={createRecord.bind(null, moduleSlug)}
           cancelHref={`/admin/${moduleSlug}`}
+          // A module may start a new record pre-filled (e.g. a blog article as Published).
+          initialValues={moduleConfig.defaults ?? {}}
           optionsInUse={optionsInUse}
           recordTitle={`New ${moduleConfig.label}`}
         />

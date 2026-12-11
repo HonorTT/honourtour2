@@ -8,6 +8,7 @@ import Footer from "@/components/layout/Footer";
 import { CUSTOMIZED_HOLIDAYS_MENU } from "@/data/customizedHolidays";
 import { withoutDraftedPlaces } from "@/data/draftFilter";
 import { getDraftDestinations } from "@/lib/destinationStatus";
+import { getIndiaLinker } from "@/lib/destinationLinks";
 import JsonLd from "@/components/common/JsonLd";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 
@@ -58,10 +59,10 @@ function ColumnList({ heading, items }) {
 
 export default async function CustomizedHolidaysPage() {
   const { travelStyle, holidayServices } = CUSTOMIZED_HOLIDAYS_MENU;
-  const drafts = await getDraftDestinations();
+  const [drafts, link] = await Promise.all([getDraftDestinations(), getIndiaLinker()]);
   const indiaHolidays = {
     ...CUSTOMIZED_HOLIDAYS_MENU.indiaHolidays,
-    items: withoutDraftedPlaces(CUSTOMIZED_HOLIDAYS_MENU.indiaHolidays.items, drafts),
+    items: withoutDraftedPlaces(CUSTOMIZED_HOLIDAYS_MENU.indiaHolidays.items, drafts).map((item) => ({ ...item, href: link(item.href) })),
   };
 
   return (

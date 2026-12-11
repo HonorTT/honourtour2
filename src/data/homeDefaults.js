@@ -76,6 +76,15 @@ export const HOME_DEFAULTS = {
   // Trust band
   trustHeading: "Trusted by Honor Tour & Travels guests across India",
 
+  // Google Business Profile, shown as a badge in the trust band. Update the
+  // numbers from the profile now and then; leave the link empty to search Maps.
+  googleRating: "4.8",
+  reviewsHeading: "Traveller Reviews",
+  reviewsHighlight: "Reviews",
+  reviewsSubtitle: "Real guests. Real trips. In their own words.",
+  googleReviewCount: "800+",
+  googleReviewsUrl: "",
+
   // Featured tour slider
   featuredButton: "Book now",
   featuredNote: "*T&C Apply",
@@ -112,6 +121,7 @@ export const HOME_DEFAULTS = {
 
   // FAQ
   faqHeading: "Frequently Asked Questions",
+  faqHighlight: "Questions",
   faqSubtitle: "We help you prepare for your trip and answer commonly asked travel questions.",
   faqCategoriesLabel: "Have questions about",
   faqFooter: "We've got you covered.",

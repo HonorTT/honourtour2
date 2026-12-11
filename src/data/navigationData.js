@@ -278,8 +278,15 @@ export function withRecordSlugs(nav, records = []) {
   const words = (value) => String(value ?? "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
   const slugFor = (name) => records.find((record) => record.parent === "india" && words(record.name) === words(name))?.slug;
 
+  // The Popular chips use short names ("Himachal" for Himachal Pradesh).
+  const CHIP_NAMES = { himachal: "himachal pradesh" };
+
   return {
     ...nav,
+    recommended: nav.recommended.map((item) => {
+      const slug = slugFor(CHIP_NAMES[words(item.name)] ?? item.name);
+      return slug ? { ...item, href: `/india/${slug}` } : item;
+    }),
     regions: nav.regions.map((region) => ({
       ...region,
       columns: region.columns.map((col) => {

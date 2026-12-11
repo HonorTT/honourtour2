@@ -4,17 +4,16 @@ import DestinationStrip from "@/components/home/DestinationStrip";
 import LiveTours from "@/components/home/LiveTours";
 import ChinaPromo from "@/components/home/ChinaPromo";
 import MostLovedTours from "@/components/home/MostLovedTours";
-import TrustReviews from "@/components/home/TrustReviews";
 import FeaturedTour from "@/components/home/FeaturedTour";
 import ContinueTravel from "@/components/home/ContinueTravel";
 import DepartureCities from "@/components/home/DepartureCities";
 import TourInclusions from "@/components/home/TourInclusions";
 import SeoContent from "@/components/home/SeoContent";
-import FAQ from "@/components/home/FAQ";
+import ReviewsAndFaq from "@/components/home/ReviewsAndFaq";
 import Footer from "@/components/layout/Footer";
 import FloatingActions from "@/components/layout/FloatingActions";
 import JsonLd from "@/components/common/JsonLd";
-import { buildMetadata, organizationSchema, websiteSchema } from "@/lib/seo";
+import { buildMetadata, faqSchema, organizationSchema, websiteSchema } from "@/lib/seo";
 import { getHomeContent } from "@/lib/homeContent";
 
 export async function generateMetadata() {
@@ -29,7 +28,7 @@ export default async function Home() {
 
   return (
     <div className="min-h-screen bg-[#ffffff] text-[#0F172A]">
-      <JsonLd schema={[organizationSchema(), websiteSchema()]} />
+      <JsonLd schema={[organizationSchema(), websiteSchema(), ...(content.faq?.questions?.length ? [faqSchema(content.faq.questions)] : [])]} />
       <Navbar />
       <HeroSection cards={content.heroCards} destinations={content.destinations} settings={s} />
 
@@ -43,13 +42,13 @@ export default async function Home() {
           destinations={content.mostLovedDestinations}
           settings={s}
         />
-        <TrustReviews stats={content.trustStats} reviews={content.trustReviews} settings={s} />
         <FeaturedTour slides={content.featuredTours} settings={s} />
         <ContinueTravel tours={content.continueTravelTours} settings={s} />
         <DepartureCities cities={content.departureCities} settings={s} />
         <TourInclusions features={content.tourInclusionFeatures} settings={s} />
         <SeoContent settings={s} />
-        <FAQ content={content.faq} settings={s} />
+        {/* Guest reviews and the FAQ side by side. */}
+        <ReviewsAndFaq reviews={content.trustReviews} faq={content.faq} settings={s} />
       </main>
       <Footer />
       <FloatingActions />

@@ -142,7 +142,7 @@ const extraStates = ["Uttar Pradesh", "Uttarakhand"];
 function ZoneCard({ item }) {
   return (
     <Link
-      href={`/india/${slugifyZoneName(item.name)}-tour-packages`}
+      href={item.href || `/india/${slugifyZoneName(item.name)}-tour-packages`}
       className="group block no-underline"
     >
       <div

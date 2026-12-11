@@ -104,6 +104,33 @@ function CounterStat({ value, inView }) {
   return <>{display}</>;
 }
 
+const MAPS_SEARCH = "https://www.google.com/maps/search/?api=1&query=Honor+Tour+and+Travels+Srinagar";
+
+/** "4.8 ★★★★★ · 802 Google reviews", linking to the Business Profile. */
+function GoogleBadge({ settings }) {
+  const rating = Number.parseFloat(settings.googleRating);
+  if (!Number.isFinite(rating)) return null;
+  const count = String(settings.googleReviewCount ?? "").trim();
+  const href = /^https?:\/\//.test(settings.googleReviewsUrl ?? "") ? settings.googleReviewsUrl : MAPS_SEARCH;
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mx-auto mt-3 flex w-fit items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[13.5px] text-white no-underline ring-1 ring-white/15 transition hover:bg-white/15"
+    >
+      <span className="font-bold">{rating.toFixed(1)}</span>
+      <span className="flex gap-0.5" aria-hidden>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <Star key={i} className={`h-3.5 w-3.5 ${i < Math.round(rating) ? "fill-[#FFD400] text-[#FFD400]" : "text-white/40"}`} />
+        ))}
+      </span>
+      <span className="text-white/85">{count ? `${count} Google reviews` : "Google reviews"}</span>
+    </a>
+  );
+}
+
 export default function TrustReviews({ stats, reviews, settings = HOME_DEFAULTS }) {
   const trustReviews = {
     ...homeData.trustReviews,
@@ -116,14 +143,15 @@ export default function TrustReviews({ stats, reviews, settings = HOME_DEFAULTS 
     `transition-all duration-700 ${delay} ${inView ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`;
 
   return (
-    <section className="sm:px-6 md:bg-[#0B3B63] md:py-8 lg:px-10">
-      <div ref={sectionRef} className="mx-auto w-full max-w-[1280px]">
+    <section className="py-12 sm:px-6 sm:py-14 lg:px-8">
+      <div ref={sectionRef} className="mx-auto w-full max-w-[1280px] md:rounded-[26px] md:bg-[#0B3B63] md:px-8 md:py-9 lg:px-10">
 
         {/* ================= MOBILE-ONLY LAYOUT (<768px) ================= */}
         <div className="relative overflow-hidden bg-[#0B3B63] p-[18px] sm:rounded-[20px] md:hidden">
           <h2 className={`line-clamp-2 text-center text-[24px] font-bold leading-tight text-white sm:text-[30px] ${fade()}`}>
             {settings.trustHeading}
           </h2>
+          <GoogleBadge settings={settings} />
 
           <div className={`mt-[18px] grid grid-cols-2 gap-5 ${fade("delay-100")}`}>
             {trustReviews.stats.map((stat, index) => {
@@ -142,7 +170,7 @@ export default function TrustReviews({ stats, reviews, settings = HOME_DEFAULTS 
             })}
           </div>
 
-          <CardRail className={`mt-5 flex gap-4 overflow-x-auto pb-1 no-scrollbar snap-x snap-mandatory ${fade("delay-200")}`}>
+          <CardRail className={`mt-5 flex gap-4 overflow-x-auto pb-1 no-scrollbar snap-x snap-mandatory [&>*:only-child]:mx-auto ${fade("delay-200")}`}>
             {trustReviews.reviews.map((review, idx) => (
               <div
                 key={idx}
@@ -196,8 +224,9 @@ export default function TrustReviews({ stats, reviews, settings = HOME_DEFAULTS 
           <h2 className="text-center text-[24px] font-bold leading-tight text-white sm:text-[30px]">
             {settings.trustHeading}
           </h2>
+          <GoogleBadge settings={settings} />
 
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {trustReviews.stats.map((stat, index) => {
               const Icon = statIcon(stat, index);
               return (
@@ -214,11 +243,13 @@ export default function TrustReviews({ stats, reviews, settings = HOME_DEFAULTS 
             })}
           </div>
 
-          <CardRail className="mt-6 flex items-stretch gap-6 overflow-x-auto pb-2 no-scrollbar snap-x snap-mandatory lg:grid lg:gap-8 lg:overflow-visible lg:grid-cols-3">
+          {/* Centred, up to three across: with one or two reviews the cards sit in
+              the middle instead of leaving the right side of the band empty. */}
+          <CardRail className="mt-5 flex items-stretch gap-6 overflow-x-auto [&>*:only-child]:mx-auto pb-2 no-scrollbar snap-x snap-mandatory lg:flex-wrap lg:justify-center lg:overflow-visible lg:pb-0">
             {trustReviews.reviews.map((review, idx) => (
               <div
                 key={idx}
-                className="flex min-w-[280px] flex-shrink-0 snap-start flex-col rounded-[16px] bg-white p-5 shadow-[0_10px_28px_rgba(0,0,0,0.22)] transition duration-200 hover:-translate-y-1 lg:min-w-0"
+                className="flex min-w-[280px] flex-shrink-0 snap-start flex-col rounded-[16px] bg-white p-5 shadow-[0_10px_28px_rgba(0,0,0,0.22)] transition duration-200 hover:-translate-y-1 lg:w-[calc((100%-3rem)/3)] lg:min-w-0"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -253,7 +284,7 @@ export default function TrustReviews({ stats, reviews, settings = HOME_DEFAULTS 
             ))}
           </CardRail>
 
-          <div className="mt-6 text-center">
+          <div className="mt-5 text-center">
             <EnquiryTrigger
               subject="Talk to a tour expert"
               className="inline-flex items-center gap-2 rounded-full bg-[#FF7A1A] px-6 py-2.5 text-[13px] font-bold text-white shadow-md shadow-orange-900/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E56A0F] hover:shadow-lg"

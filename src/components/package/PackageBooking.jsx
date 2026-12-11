@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarDays, Info, Minus, Phone, Plus } from "lucide-react";
+import { CalendarDays, Info, Minus, Plus } from "lucide-react";
 import BookingModal from "./BookingModal";
 import EnquiryTrigger from "@/components/common/EnquiryTrigger";
 
@@ -215,39 +215,6 @@ export default function PackageBooking({ tour }) {
             </EnquiryTrigger>
           </aside>
         </div>
-
-        {/* CALLBACK — its own block below the grid, so it never competes
-            with the sticky summary for row height */}
-        <aside className="mt-6 rounded-[16px] border border-[#E5E7EB] bg-white p-5 sm:p-6 lg:ml-auto lg:w-[360px]">
-          <h3 className="text-[15px] font-semibold text-[#0F172A]">Want us to call you?</h3>
-
-          <p className="mt-1 text-[13px] text-[#64748B]">
-            Our travel expert will help you plan your trip.
-          </p>
-
-          <input
-            type="text"
-            placeholder="Full Name"
-            aria-label="Full Name"
-            className="mt-4 h-[46px] w-full rounded-[10px] border border-[#E5E7EB] bg-white px-3 text-[14px] outline-none transition-colors focus:border-[#17BEBB]"
-          />
-
-          <div className="mt-2.5 flex h-[46px] rounded-[10px] border border-[#E5E7EB] bg-white focus-within:border-[#17BEBB]">
-            <span className="flex items-center border-r border-[#E5E7EB] px-3 text-[13px] text-[#475569]">🇮🇳 +91</span>
-
-            <input
-              type="tel"
-              placeholder="Mobile Number"
-              aria-label="Mobile Number"
-              className="min-w-0 flex-1 px-3 text-[14px] outline-none"
-            />
-          </div>
-
-          <button className="mt-3 flex h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#FF7A1A] text-[14px] font-semibold text-white transition hover:bg-[#E56A0F]">
-            <Phone size={14} />
-            Request Call Back
-          </button>
-        </aside>
       </div>
 
       {/* MOBILE: sticky bottom price bar */}

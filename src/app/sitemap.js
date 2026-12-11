@@ -2,6 +2,10 @@ import { SITE_URL } from "@/lib/seo";
 import { getPackageSlugs } from "@/lib/packages";
 import { getDestinationParamsFromDb } from "@/lib/destinations";
 import { getDraftDestinations } from "@/lib/destinationStatus";
+import { getDestinationRecords } from "@/lib/destinations";
+import { findDestinationSlugByName } from "@/data/destinations";
+import { indiaNavigation, withRecordSlugs } from "@/data/navigationData";
+import { resolveSlug } from "@/lib/slugHistory";
 import { getDepartureCityParamsFromDb } from "@/lib/departureCities";
 import { getDestinationParams } from "@/data/destinations";
 import { getCityPageTarget } from "@/data/navigationData";
@@ -10,6 +14,7 @@ import { getDepartureCityParams } from "@/data/departureCities";
 import { getFlightRouteSlugs } from "@/lib/flights";
 import { db } from "@/lib/db";
 import { FLIGHTS_ENABLED } from "@/lib/features";
+import { getPublishedPosts, postIsoDate } from "@/lib/blog";
 
 /* =========================================================
    SITEMAP
@@ -55,9 +60,28 @@ export default async function sitemap() {
   // A city page only redirects to its state now, and a drafted page is a 404,
   // so neither is listed.
   const drafts = await getDraftDestinations();
-  const indiaDestinations = merge(indiaFromDb, getDestinationParams("india"), "destination").filter(
+  const records = await getDestinationRecords();
+  const inDb = new Set(indiaFromDb.map((item) => item.destination));
+
+  // The menu's "See all tours" region pages (e.g. Rajasthan, West & Central India).
+  const regionPages = withRecordSlugs(indiaNavigation, records).regions.map((region) => ({
+    destination: region.all.href.split("/").pop(),
+  }));
+
+  const candidates = merge(merge(indiaFromDb, getDestinationParams("india"), "destination"), regionPages, "destination").filter(
     ({ destination }) => !getCityPageTarget(destination) && !drafts.slugs.includes(destination),
   );
+
+  // A slug the admin renamed, or one that names a place with its own record,
+  // only redirects; a sitemap must list the final address, not the redirect.
+  const indiaDestinations = [];
+  for (const item of candidates) {
+    if (!inDb.has(item.destination)) {
+      if (findDestinationSlugByName("india", item.destination, records)) continue;
+      if (await resolveSlug("destination", item.destination)) continue;
+    }
+    indiaDestinations.push(item);
+  }
   const departureCities = merge(citiesFromDb, getDepartureCityParams(), "city");
 
   const staticPages = [
@@ -72,12 +96,18 @@ export default async function sitemap() {
     url("/hotels", { changeFrequency: "daily", priority: 0.8 }),
     url("/womens-special", { priority: 0.6 }),
     url("/seniors-special", { priority: 0.6 }),
+    url("/blog", { changeFrequency: "weekly", priority: 0.7 }),
+    url("/sitemap", { changeFrequency: "weekly", priority: 0.3 }),
   ];
+
+  const posts = await getPublishedPosts();
 
   return [
     ...staticPages,
 
     ...packages.map((pkg) => url(`/package/${pkg.slug}`, { priority: 0.7 })),
+
+    ...posts.map((post) => url(`/blog/${post.slug}`, { priority: 0.6, lastModified: post.updatedAt || postIsoDate(post) })),
 
     ...indiaDestinations.map(({ destination }) => url(`/india/${destination}`, { priority: 0.7 })),
 

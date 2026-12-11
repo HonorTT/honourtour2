@@ -47,6 +47,8 @@ import { resolveSlug } from "@/lib/slugHistory";
 import { buildMetadata, breadcrumbSchema, faqSchema, tourSchema } from "@/lib/seo";
 import { isDraftedPlace } from "@/data/draftFilter";
 import { getDraftDestinations } from "@/lib/destinationStatus";
+import { getDestinationRecords } from "@/lib/destinations";
+import { findDestinationSlugByName } from "@/data/destinations";
 
 function upgradeIcon(title) {
   const lower = title.toLowerCase();
@@ -166,6 +168,14 @@ export default async function PackageDetailPage({ params }) {
         href: `/india/${stateSlugOverrides[tour.state] || `${slugifyName(tour.state)}-tour-packages`}`,
       }
     : null;
+
+  // The admin's own page for that state, so the link never lands on a typo
+  // ("Himachla Pradesh") or a duplicate address that only redirects.
+  if (stateCrumb) {
+    const guess = stateCrumb.href.split("/").pop();
+    const own = findDestinationSlugByName("india", guess, await getDestinationRecords());
+    if (own) stateCrumb.href = `/india/${own}`;
+  }
 
   // A drafted state has no page, so the breadcrumb skips it instead of linking to a 404.
   const drafts = await getDraftDestinations();

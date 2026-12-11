@@ -1,5 +1,6 @@
 import { db } from "./db.js";
 import { withHomeDefaults } from "@/data/homeDefaults";
+import { getIndiaLinker, placeHref } from "./destinationLinks.js";
 
 /* =========================================================
    HOME PAGE CONTENT
@@ -32,6 +33,7 @@ export async function getHomeContent() {
     faqItems,
     departureCities,
     settingsRows,
+    link,
   ] = await Promise.all([
     db.heroCard.findMany(byOrder),
     db.homeDestination.findMany(byOrder),
@@ -48,13 +50,19 @@ export async function getHomeContent() {
     db.faqItem.findMany(byOrder),
     db.departureCity.findMany(byOrder),
     db.homeSettings.findMany({ take: 1 }),
+    getIndiaLinker(),
   ]);
+
+  // A destination row without its own link goes straight to the admin's page
+  // for that place ("Jammu and Kashmir" -> the Kashmir page), not to an old
+  // address that only redirects.
+  const withLinks = destinations.map((row) => ({ ...row, href: link(row.href || placeHref(row.name)) }));
 
   return {
     // Headings, copy and fixed photos (admin: Home Page -> Text & Photos).
     settings: withHomeDefaults(settingsRows[0]),
     heroCards,
-    destinations,
+    destinations: withLinks,
     liveTourCards,
     promoSlides,
     chinaPromoPackages,
@@ -70,7 +78,9 @@ export async function getHomeContent() {
     faq: faqItems.length
       ? {
           questions: faqItems.map(({ question, answer }) => ({ question, answer })),
-          categories: faqItems.map((item) => item.category ?? null),
+          // One button per topic: several FAQs share a category, and a repeated
+          // name gave two buttons with the same React key.
+          categories: [...new Set(faqItems.map((item) => item.category?.trim()).filter(Boolean))],
         }
       : null,
 

@@ -130,37 +130,6 @@ export default function TourCategoryPage({ config }) {
             </div>
             )}
           </div>
-
-          {/* CALLBACK FORM */}
-          <div className="callback-card">
-            <h3>Want us to call you?</h3>
-
-            <label htmlFor={`${config.slug}-callback-name`}>Full Name</label>
-
-            <input
-              id={`${config.slug}-callback-name`}
-              type="text"
-              placeholder="Full Name"
-            />
-
-            <label htmlFor={`${config.slug}-callback-mobile`}>Mobile Number</label>
-
-            <div className="mobile-input">
-              <span>🇮🇳</span>
-              <span className="country-code">+91</span>
-
-              <input
-                id={`${config.slug}-callback-mobile`}
-                type="tel"
-                placeholder="Mobile Number"
-              />
-            </div>
-
-            <button type="button">
-              <Phone size={16} />
-              Request Call Back
-            </button>
-          </div>
         </div>
       </section>
 

@@ -38,6 +38,8 @@ const COLUMNS = [
       { label: "Contact Us", href: "/contact" },
       { label: "Women's Special", href: "/womens-special" },
       { label: "Seniors' Special", href: "/seniors-special" },
+      { label: "Blog", href: "/blog" },
+      { label: "Sitemap", href: "/sitemap" },
     ],
   },
 ];

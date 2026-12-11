@@ -1008,6 +1008,8 @@ const WEAK_TOKENS = new Set([
   "park", "national", "falls", "cruise", "town", "cape", "bay", "lake", "beach",
   "island", "islands", "hill", "hills", "fort", "mount", "united", "kingdom",
   "africa", "america", "asia", "europe", "middle",
+  // "Chardham Yatra" put a Kashmir tour (Amarnath Yatra) on the Uttarakhand page.
+  "yatra", "darshan", "temple", "garden", "gardens",
 ]);
 
 function matchPackagesByName(name, catalogue = packages) {
@@ -1154,13 +1156,28 @@ function synthesizeDestination(parent, slug, catalogue = packages) {
  * any slug. Without this the address gets a generic page of its own, and edits
  * to the real record never show up on it.
  */
+// Addresses that name a place differently from its admin record. Typos come
+// from the package "State" field ("Himachla Pradesh", "Rajastan"); the rest are
+// other names for the same place. Each one would otherwise be its own thin page.
+const NAME_ALIASES = {
+  "himachla-pradesh": "himachal-pradesh",
+  himachal: "himachal-pradesh",
+  rajastan: "rajasthan",
+  "jammu-and-kashmir": "kashmir",
+  "jammu-kashmir": "kashmir",
+  "jammu-and-kashmir-leh": "kashmir",
+  "leh-and-ladakh": "leh-ladakh",
+  ladakh: "leh-ladakh",
+};
+
 export function findDestinationSlugByName(parent, slug, records = []) {
   const isOwnPage = (item) => item.parent === parent && item.slug === slug;
-  if (records.some(isOwnPage) || rawDestinations.some(isOwnPage)) return null;
+  if (records.some(isOwnPage)) return null;
 
-  const wanted = slug.replace(/-tour-packages$/, "");
+  const bare = slug.replace(/-tour-packages$/, "");
+  const wanted = NAME_ALIASES[bare] ?? bare;
   const match = records.find((item) => item.parent === parent && toSlug(item.name) === wanted);
-  return match?.slug ?? null;
+  return match && match.slug !== slug ? match.slug : null;
 }
 
 export function getDestination(parent, slug, records, catalogue) {

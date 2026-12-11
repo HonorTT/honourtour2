@@ -765,6 +765,53 @@ export const adminModules = {
     ],
   },
 
+  // Articles for /blog. Only "Published" ones reach the site.
+  "blog-posts": {
+    label: "Articles",
+    group: "Blog",
+    model: "blogPost",
+    defaults: { status: "Published", author: "Honor Tour & Travels" },
+    titleField: "title",
+    revalidate: ["/blog", "/sitemap"],
+    listColumns: ["title", "status", "publishedAt", "slug"],
+    form: {
+      subtitle: "Write an article for the travel blog. It appears on /blog once Status is Published.",
+      sections: [
+        { title: "Article", icon: "info", fields: ["title", "slug", "excerpt", "body"] },
+        { title: "Cover photo", icon: "image", fields: ["coverImage", "coverAlt"] },
+        { title: "Google (search result)", icon: "search", fields: ["metaTitle", "metaDescription", "tags"] },
+      ],
+      sidebar: { title: "Publishing", icon: "info", fields: ["status", "publishedAt", "author"] },
+    },
+    fields: [
+      { name: "title", label: "Title", type: "text", required: true },
+      {
+        name: "slug",
+        label: "Slug (web address)",
+        type: "text",
+        required: true,
+        placeholder: "best-time-to-visit-kashmir",
+        help: "Small letters and dashes only. The article opens at /blog/<slug>. Changing it later breaks old links.",
+      },
+      { name: "excerpt", label: "Short summary", type: "textarea", help: "Two lines shown on the blog list and under the title." },
+      {
+        name: "body",
+        label: "Article text",
+        type: "textarea",
+        required: true,
+        help: "Empty line = new paragraph.  ## Heading  ·  ### Small heading  ·  - list item  ·  **bold**  ·  [link text](/india/kerala-tour-packages)",
+      },
+      { name: "coverImage", label: "Cover photo", type: "image", help: "Wide landscape photo. Left empty, a destination photo is picked from the title." },
+      { name: "coverAlt", label: "Photo description (for Google)", type: "text", placeholder: "Shikaras on Dal Lake at sunrise" },
+      { name: "status", label: "Status", type: "select", options: ["Published", "Draft"] },
+      { name: "publishedAt", label: "Date", type: "text", placeholder: "2026-12-11", help: "YYYY-MM-DD. Newest articles show first." },
+      { name: "author", label: "Author", type: "text", placeholder: "Honor Tour & Travels" },
+      { name: "metaTitle", label: "Google title", type: "text", help: "Leave empty to use the article title." },
+      { name: "metaDescription", label: "Google description", type: "textarea", help: "Aim for 140-160 characters. Leave empty to use the summary." },
+      { name: "tags", label: "Keywords / tags", type: "string-list", help: "One per line, e.g. Kashmir travel tips" },
+    ],
+  },
+
   // One record holds every fixed heading, line of copy and photo on the home
   // page. Opening the module goes straight to that record (`singleton`); a
   // blank field falls back to src/data/homeDefaults.js.
@@ -788,11 +835,12 @@ export const adminModules = {
         { title: "Live tours band", icon: "info", fields: ["liveBadge","liveHeading","liveText","liveButton","liveButtonNote"] },
         { title: "Kashmir promo band", icon: "image", fields: ["promoBadge","promoHeading","promoHighlights","promoSubtitle","promoImage","promoImageBadge","promoCardTitle","promoCardText","promoCardButton"] },
         { title: "Welcome slide", icon: "info", fields: ["welcomeTitle","welcomeSubtitle","welcomeBadge","welcomeTagline","welcomeFooter"] },
+        { title: "Reviews (next to the FAQ)", icon: "info", fields: ["reviewsHeading","reviewsHighlight","reviewsSubtitle","googleRating","googleReviewCount","googleReviewsUrl"] },
         { title: "Section headings", icon: "info", fields: ["mostLovedHeading","trustHeading","featuredButton","featuredNote","continueHeading","continueSubtitle"] },
         { title: "Departure cities section", icon: "map", fields: ["citiesHeading","citiesHighlight","citiesSubtitle","jlTitle","jlTitleHighlight","jlText","jlButton","jlLine1","jlLine2","jlLink"] },
         { title: "What's included section", icon: "info", fields: ["inclusionsBadge","inclusionsHeading","inclusionsSubtitle"] },
         { title: "About text (bottom of page)", icon: "info", fields: ["seoHeading","seoText"] },
-        { title: "FAQ section", icon: "info", fields: ["faqHeading","faqSubtitle","faqCategoriesLabel","faqFooter","faqButton"] },
+        { title: "FAQ section", icon: "info", fields: ["faqHeading","faqHighlight","faqSubtitle","faqCategoriesLabel","faqFooter","faqButton"] },
       ],
     },
     fields: [
@@ -844,6 +892,18 @@ export const adminModules = {
       {name: "welcomeFooter",label: "Bottom line",type: "text"},
       {name: "mostLovedHeading",label: "Most Loved — heading",type: "text"},
       {name: "trustHeading",label: "Trust band — heading",type: "text"},
+      { name: "reviewsHeading", label: "Reviews — heading", type: "text" },
+      { name: "reviewsHighlight", label: "Reviews — orange word(s) in the heading", type: "text", placeholder: "Reviews" },
+      { name: "reviewsSubtitle", label: "Reviews — line under the heading", type: "text" },
+      { name: "googleRating", label: "Google rating", type: "text", placeholder: "4.8", help: "As shown on your Google Business Profile." },
+      { name: "googleReviewCount", label: "Number of Google reviews", type: "text", placeholder: "802" },
+      {
+        name: "googleReviewsUrl",
+        label: "Link to your Google reviews (optional)",
+        type: "text",
+        placeholder: "https://g.page/r/...",
+        help: "From your Business Profile: Share -> copy link. Left empty, the badge opens a Google Maps search for Honor Tour and Travels, Srinagar.",
+      },
       {name: "featuredButton",label: "Featured tour — button",type: "text"},
       {name: "featuredNote",label: "Featured tour — small note",type: "text"},
       {name: "continueHeading",label: "Continue travel — heading",type: "text"},
@@ -864,6 +924,7 @@ export const adminModules = {
       {name: "seoHeading",label: "Heading",type: "text"},
       {name: "seoText",label: "Text",type: "textarea",help: "Leave an empty line between paragraphs."},
       {name: "faqHeading",label: "Heading",type: "text"},
+      { name: "faqHighlight", label: "Orange word(s) in the heading", type: "text", placeholder: "Questions" },
       {name: "faqSubtitle",label: "Text under the heading",type: "textarea"},
       {name: "faqCategoriesLabel",label: "Line above the topic buttons",type: "text"},
       {name: "faqFooter",label: "Line under the topic buttons",type: "text"},
@@ -991,6 +1052,7 @@ export const adminModules = {
       { name: "excerpt", label: "Excerpt", type: "textarea", required: true },
       { name: "guest", label: "Guest name", type: "text", required: true },
       { name: "date", label: "Date label", type: "text", required: true },
+      { name: "source", label: "Source", type: "select", options: ["Google", "Website"], help: "Google shows a small \"Google review\" mark on the card." },
     ],
   },
 

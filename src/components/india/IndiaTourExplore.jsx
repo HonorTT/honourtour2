@@ -174,7 +174,7 @@ function slugifyDestination(name) {
 function DestinationCard({ item }) {
   return (
     <Link
-      href={`/india/${slugifyDestination(item.name)}-tour-packages`}
+      href={item.href || `/india/${slugifyDestination(item.name)}-tour-packages`}
       className={`group relative block h-[230px] overflow-hidden rounded-[5px] bg-gradient-to-br no-underline ${item.style}`}
     >
       {item.image ? (
@@ -207,7 +207,7 @@ function DestinationCard({ item }) {
 ===================================================== */
 
 function SmallTourCard({ item }) {
-  const href = item.isDestinationLink ? `/india/${item.slug}` : `/package/${item.slug}`;
+  const href = item.href || (item.isDestinationLink ? `/india/${item.slug}` : `/package/${item.slug}`);
 
   return (
     <Link

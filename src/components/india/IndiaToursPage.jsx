@@ -5,7 +5,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, Phone, Star } from "lucide-react";
+import { ChevronDown, Star } from "lucide-react";
 import IndiaTourListing from "./IndiaTourListing";
 import IndiaTourZones from "./IndiaTourZones";
 import IndiaTourExplore from "./IndiaTourExplore";
@@ -77,46 +77,6 @@ export default function IndiaToursPage({ catalog = [], content = {} }) {
 
               <a href="#reviews">11,004 Reviews</a>
             </div>
-          </div>
-
-          {/* =========================
-              CALLBACK FORM
-          ========================== */}
-          <div className="callback-card">
-            <h3>Want us to call you?</h3>
-
-            <label htmlFor="callback-name">
-              Full Name
-            </label>
-
-            <input
-              id="callback-name"
-              type="text"
-              placeholder="Full Name"
-            />
-
-            <label htmlFor="callback-mobile">
-              Mobile Number
-            </label>
-
-            <div className="mobile-input">
-              <span>🇮🇳</span>
-
-              <span className="country-code">
-                +91
-              </span>
-
-              <input
-                id="callback-mobile"
-                type="tel"
-                placeholder="Mobile Number"
-              />
-            </div>
-
-            <button type="button">
-              <Phone size={16} />
-              Request Call Back
-            </button>
           </div>
         </div>
       </section>
