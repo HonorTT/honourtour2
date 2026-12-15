@@ -9,7 +9,7 @@ import JsonLd from "@/components/common/JsonLd";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Hotel Booking | Heritage, Beach & Mountain Resorts",
+  title: "Hotels in India | Book Heritage, Beach & Mountain Hotels",
   description:
     "Book hotels across popular Honor Tour & Travels destinations — from heritage properties to beach resorts and mountain retreats.",
   path: "/hotels",

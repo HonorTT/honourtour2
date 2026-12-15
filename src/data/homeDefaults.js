@@ -85,6 +85,12 @@ export const HOME_DEFAULTS = {
   googleReviewCount: "800+",
   googleReviewsUrl: "",
 
+  // Latest articles (above the footer)
+  blogHeading: "From Our Travel Blog",
+  blogHighlight: "Travel Blog",
+  blogSubtitle: "Tips, guides and itineraries from the team that plans your trip.",
+  blogButton: "View all articles",
+
   // Featured tour slider
   featuredButton: "Book now",
   featuredNote: "*T&C Apply",

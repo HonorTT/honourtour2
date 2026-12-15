@@ -79,7 +79,7 @@ export default function ChinaPromo({ promoPackages, settings = HOME_DEFAULTS }) 
                 {visible.map((pkg) => (
                   <Link
                     key={pkg.slug}
-                    href={`/package/${pkg.slug}`}
+                    href={pkg.href || `/package/${pkg.slug}`}
                     className="group flex min-w-[88%] max-w-[88%] flex-shrink-0 snap-start flex-col cursor-pointer rounded-[14px] border border-[#E5E7EB] bg-white p-3.5 no-underline shadow-[0_1px_3px_rgba(0,0,0,0.05)] transition-all hover:-translate-y-[2px] hover:border-[#17BEBB] hover:shadow-[0_8px_20px_rgba(0,0,0,0.1)] sm:min-w-0 sm:max-w-none lg:p-3"
                   >
                     <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E6F7F5] text-[#17BEBB] lg:h-7 lg:w-7">
@@ -118,7 +118,7 @@ export default function ChinaPromo({ promoPackages, settings = HOME_DEFAULTS }) 
 
           {/* FLOATING BOOK ONLINE CARD */}
           <Link
-            href={`/package/${packages[0].slug}`}
+            href={packages[0].href || `/package/${packages[0].slug}`}
             className="absolute hidden w-[200px] rounded-[14px] bg-white p-3 no-underline shadow-[0_8px_24px_rgba(15,23,42,0.18)] transition hover:-translate-y-0.5 lg:bottom-4 lg:right-6 lg:block"
           >
             <div className="flex items-center gap-2.5">

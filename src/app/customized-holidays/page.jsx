@@ -10,6 +10,8 @@ import { withoutDraftedPlaces } from "@/data/draftFilter";
 import { getDraftDestinations } from "@/lib/destinationStatus";
 import { getIndiaLinker } from "@/lib/destinationLinks";
 import JsonLd from "@/components/common/JsonLd";
+import SeoGuide from "@/components/common/SeoGuide";
+import EnquiryTrigger from "@/components/common/EnquiryTrigger";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -39,6 +41,78 @@ const SERVICE_SECTIONS = [
     description: "Optional travel insurance can be added to your package for added peace of mind during your trip.",
   },
 ];
+
+const GUIDE = {
+  heading: "How a Customized Holiday Works",
+  intro:
+    "A customized holiday is a trip planned only for you: your dates, your group, your budget and your pace. Instead of picking a fixed group departure, you tell us where you want to go and how you like to travel, and our team builds the itinerary around you. It suits families with children or elderly parents, honeymooners who want a slower trip, friends travelling together and anyone who wants to add or skip places.",
+  blocks: [
+    {
+      title: "1. Tell us about your trip",
+      text: "Share your destination, travel dates, number of adults and children, and a rough budget. If you are not sure where to go yet, tell us what you enjoy (snow, lakes, temples, wildlife, beaches) and we will suggest places.",
+    },
+    {
+      title: "2. Get a day-by-day plan",
+      text: "Our team sends a day-by-day itinerary with hotel options, the vehicle type and the sightseeing for each day, along with a clear price. You can ask for changes as many times as you need before you book.",
+    },
+    {
+      title: "3. Confirm and travel",
+      text: "Once you are happy with the plan, confirm it with an advance payment. We share hotel and driver details before you travel, and our team stays reachable on phone and WhatsApp throughout the trip.",
+    },
+    {
+      title: "What you can change",
+      points: [
+        "Destinations and the number of nights in each place",
+        "Hotel category, from budget stays to premium hotels and houseboats",
+        "Private car, tempo traveller or a larger vehicle for groups",
+        "Meal plan: breakfast only, breakfast and dinner, or all meals",
+        "Extra activities such as gondola rides, shikara rides, river rafting or treks",
+        "A slower pace with fewer hotel changes for seniors and families",
+      ],
+    },
+    {
+      title: "Who it suits best",
+      points: [
+        "Families with small children or elderly parents",
+        "Couples and honeymooners",
+        "Friends and office groups travelling together",
+        "Travellers with fixed dates that do not match a group departure",
+        "Anyone who wants to combine two destinations in one trip",
+      ],
+    },
+    {
+      title: "Why plan with Honor Tour & Travels",
+      points: [
+        "A local team based in Srinagar that plans and runs the trips",
+        "One price that covers hotels, transfers and sightseeing as quoted",
+        "Help before, during and after the trip on phone and WhatsApp",
+        "Clear written quotes that list what is included and what is not",
+      ],
+    },
+  ],
+  faqs: [
+    {
+      question: "How is a customized holiday different from a group tour?",
+      answer:
+        "A group tour has fixed dates and a fixed itinerary shared with other travellers. A customized holiday is planned only for your group, so you choose the dates, places, hotels and pace.",
+    },
+    {
+      question: "Is a customized holiday more expensive?",
+      answer:
+        "Not always. The price depends on the hotels, vehicle and season you choose. Because you only pay for what you pick, a customized trip can match or beat a fixed package for many groups.",
+    },
+    {
+      question: "How early should I plan?",
+      answer:
+        "For peak months such as April to June, October and the December holidays, plan four to six weeks ahead so the best hotels are still available. Shorter notice is often possible in other months.",
+    },
+    {
+      question: "Can I change the itinerary after booking?",
+      answer:
+        "Yes, changes are possible before travel, subject to hotel and transport availability. Any difference in cost is shared with you before the change is made.",
+    },
+  ],
+};
 
 function ColumnList({ heading, items }) {
   return (
@@ -133,6 +207,8 @@ export default async function CustomizedHolidaysPage() {
           </div>
         </section>
 
+        <SeoGuide {...GUIDE} />
+
         {/* =====================================================
             PLAN MY HOLIDAY — CALLBACK
         ===================================================== */}
@@ -143,36 +219,13 @@ export default async function CustomizedHolidaysPage() {
               Share your details and our travel experts will help design a customized itinerary for you.
             </p>
 
-            <form className="mt-6 space-y-3 text-left">
-              <input
-                type="text"
-                placeholder="Full Name"
-                className="h-[46px] w-full rounded-[10px] border border-[#D1D5DB] px-3 text-[14px] outline-none transition-colors focus:border-[#17BEBB]"
-              />
-              <div className="flex h-[46px] items-center rounded-[10px] border border-[#D1D5DB] focus-within:border-[#17BEBB]">
-                <span className="flex h-full items-center border-r border-[#D1D5DB] px-3 text-[13px] text-[#475569]">
-                  🇮🇳 +91
-                </span>
-                <input
-                  type="tel"
-                  placeholder="Mobile Number"
-                  className="h-full min-w-0 flex-1 px-3 text-[14px] outline-none"
-                />
-              </div>
-              <input
-                type="text"
-                placeholder="Preferred Destination (optional)"
-                className="h-[46px] w-full rounded-[10px] border border-[#D1D5DB] px-3 text-[14px] outline-none transition-colors focus:border-[#17BEBB]"
-              />
-
-              <button
-                type="submit"
-                className="flex h-[48px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#FF7A1A] text-[14px] font-bold text-white shadow-[0_4px_12px_rgba(255,122,26,0.3)] transition hover:-translate-y-0.5 hover:bg-[#E56A0F]"
-              >
-                <Phone size={16} />
-                Request a Callback
-              </button>
-            </form>
+            <EnquiryTrigger
+              subject="Customized holiday"
+              className="mx-auto mt-6 flex h-[48px] w-full max-w-[320px] items-center justify-center gap-2 rounded-[10px] bg-[#FF7A1A] text-[14px] font-bold text-white shadow-[0_4px_12px_rgba(255,122,26,0.3)] transition hover:-translate-y-0.5 hover:bg-[#E56A0F]"
+            >
+              <Phone size={16} />
+              Request a Callback
+            </EnquiryTrigger>
           </div>
         </section>
       </main>

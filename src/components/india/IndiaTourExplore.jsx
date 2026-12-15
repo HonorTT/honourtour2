@@ -483,7 +483,7 @@ export default function IndiaTourExplore({ cityTiles, seasonTiles, interests, du
               {durationPackages.map((item) => (
                 <Link
                   key={item.slug}
-                  href={`/package/${item.slug}`}
+                  href={item.href || `/package/${item.slug}`}
                   className="group block w-[270px] shrink-0 snap-start transform-gpu overflow-hidden rounded-xl border border-[#cfd4dc] bg-white no-underline shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-200 hover:-translate-y-[2px] hover:border-[#17BEBB] hover:shadow-[0_6px_16px_rgba(0,0,0,0.10)]"
                 >
                   <div className="relative flex h-[160px] items-center justify-center overflow-hidden bg-gradient-to-br from-[#b7d7eb] via-[#e8d9b5] to-[#98b1c7] px-3 text-center">

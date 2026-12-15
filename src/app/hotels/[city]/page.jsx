@@ -7,7 +7,77 @@ import Footer from "@/components/layout/Footer";
 import HotelCard from "@/components/hotels/HotelCard";
 import { db } from "@/lib/db";
 import JsonLd from "@/components/common/JsonLd";
+import SeoGuide from "@/components/common/SeoGuide";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
+
+const rupees = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
+const listOf = (items) =>
+  items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+
+/** Reading text for a city page, built only from the hotels the admin has listed. */
+function cityGuide(cityName, hotels) {
+  const prices = hotels.map((h) => h.pricePerNight).filter((n) => Number(n) > 0);
+  const stars = [...new Set(hotels.map((h) => h.starRating).filter(Boolean))].sort();
+  const amenities = [...new Set(hotels.flatMap((h) => h.amenities ?? []))].slice(0, 8);
+  const nearby = [...new Set(hotels.flatMap((h) => h.nearbyAttractions ?? []))].slice(0, 8);
+  const roomTypes = [...new Set(hotels.flatMap((h) => (h.rooms ?? []).map((r) => r.type)).filter(Boolean))];
+  const checkIn = hotels.find((h) => h.checkInTime)?.checkInTime;
+  const checkOut = hotels.find((h) => h.checkOutTime)?.checkOutTime;
+  const cheapest = prices.length ? Math.min(...prices) : null;
+  const names = hotels.map((h) => h.name);
+
+  const blocks = [
+    {
+      title: `Our hotels in ${cityName}`,
+      text: `We currently list ${hotels.length} hand-picked ${hotels.length > 1 ? "properties" : "property"} in ${cityName}: ${listOf(names)}.${
+        stars.length > 1 ? ` Star ratings range from ${stars[0]} to ${stars.at(-1)} stars.` : stars.length ? ` ${hotels.length > 1 ? "All are" : "It is a"} ${stars[0]}-star ${hotels.length > 1 ? "hotels" : "hotel"}.` : ""
+      }${cheapest ? ` Rooms start from ${rupees(cheapest)} per night.` : ""} Open any hotel to see its rooms, photos, amenities and location.`,
+    },
+    nearby.length && {
+      title: `Places to see near our ${cityName} hotels`,
+      points: nearby,
+    },
+    amenities.length && {
+      title: "Common amenities",
+      points: amenities,
+    },
+    {
+      title: "Booking with Honor Tour & Travels",
+      points: [
+        "Choose a hotel and room type, then send an enquiry with your dates and number of guests",
+        "Our team confirms availability and the final price in writing before you pay",
+        `Add transfers and sightseeing in ${cityName} to make it a complete holiday`,
+        "Get help on phone and WhatsApp before and during your stay",
+      ],
+    },
+  ].filter(Boolean);
+
+  const faqs = [
+    cheapest && {
+      question: `What is the starting price of hotels in ${cityName}?`,
+      answer: `Rooms at our listed ${cityName} hotels start from ${rupees(cheapest)} per night. The final price depends on the room type, dates and number of guests, and is confirmed before you pay.`,
+    },
+    checkIn && checkOut && {
+      question: `What are the check-in and check-out times?`,
+      answer: `Check-in is usually from ${checkIn} and check-out by ${checkOut}. Early check-in or late check-out can be requested and depends on availability.`,
+    },
+    roomTypes.length && {
+      question: `Which room types are available?`,
+      answer: `Our ${cityName} hotels offer ${listOf(roomTypes)} rooms. Each hotel page shows the price and amenities for every room type.`,
+    },
+    {
+      question: `Can I book a hotel in ${cityName} with a tour package?`,
+      answer: `Yes. We can combine your ${cityName} hotel with transfers, sightseeing and stays in other places into one package with a single price.`,
+    },
+  ].filter(Boolean);
+
+  return {
+    heading: `Hotels in ${cityName}: What to Know`,
+    intro: `Looking for a place to stay in ${cityName}? Every hotel on this page is selected to match our tours in the area, so you can compare options side by side and book with confidence. Prices shown are a starting point per night; tell us your dates and we will share the exact price and availability.`,
+    blocks,
+    faqs,
+  };
+}
 
 export async function generateStaticParams() {
   const hotels = await db.hotel.findMany({ select: { citySlug: true } });
@@ -94,6 +164,7 @@ export default async function HotelCityPage({ params }) {
             ))}
           </div>
         </section>
+        <SeoGuide {...cityGuide(cityName, hotels)} tone="grey" />
       </main>
 
       <Footer />

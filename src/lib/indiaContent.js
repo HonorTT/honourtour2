@@ -2,6 +2,7 @@ import { db } from "./db.js";
 import { isDraftedPlace } from "@/data/draftFilter";
 import { getDraftDestinations } from "./destinationStatus.js";
 import { getIndiaLinker, placeHref } from "./destinationLinks.js";
+import { getPackageLinker } from "./packageLinks.js";
 
 /* =========================================================
    /india PAGE CONTENT
@@ -27,7 +28,7 @@ function groupBy(rows, key, pick) {
 const CITY_GROUPS = new Set(["city", "state"]);
 
 export async function getIndiaContent() {
-  const [link, drafts, zoneCardRows, tileRows, interests, durations, blogs, reviews, faqs] = await Promise.all([
+  const [link, drafts, zoneCardRows, tileRows, interests, durations, blogs, reviews, faqs, packageHref] = await Promise.all([
     getIndiaLinker(),
     getDraftDestinations(),
     db.indiaZoneCard.findMany(byOrder),
@@ -37,6 +38,7 @@ export async function getIndiaContent() {
     db.indiaBlog.findMany(byOrder),
     db.indiaReview.findMany(byOrder),
     db.indiaFaq.findMany(byOrder),
+    getPackageLinker(),
   ]);
 
   // Cards and tiles link by name ("/india/{name}-tour-packages"), so a drafted
@@ -57,8 +59,13 @@ export async function getIndiaContent() {
     })),
     cityTiles: groupBy(tiles.filter((t) => CITY_GROUPS.has(t.group)), "group", asTile),
     seasonTiles: groupBy(tiles.filter((t) => !CITY_GROUPS.has(t.group)), "group", asTile),
-    interests: interests.map((item) => (item.isDestinationLink ? { ...item, href: link(`/india/${item.slug}`) } : item)),
-    durations,
+    // A card whose package was deleted or renamed falls back to the India page
+    // instead of a 404.
+    interests: interests.map((item) => ({
+      ...item,
+      href: item.isDestinationLink ? link(`/india/${item.slug}`) : link(packageHref(item.slug, "/india")),
+    })),
+    durations: durations.map((item) => ({ ...item, href: link(packageHref(item.slug, "/india")) })),
     blogs,
     reviews,
     faqs,

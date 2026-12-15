@@ -53,6 +53,30 @@ function absoluteUrl(path = "/") {
  * Builds a Next.js Metadata object with title, description, canonical,
  * Open Graph and Twitter tags pre-wired from a small set of inputs.
  */
+/* Google shows roughly the first 60-65 characters of a title. A longer one is
+   shortened at its own separators first ("A | B" -> "A", "A — B" -> "A"),
+   so what remains still reads as a whole title; only then at a word. */
+const TITLE_MAX = 65;
+
+export function fitTitle(raw) {
+  let title = String(raw ?? "").replace(/\s+/g, " ").trim();
+  if (title.length <= TITLE_MAX) return title;
+
+  // Drop the last " | …" / " — …" / " - …" part until it fits.
+  while (title.length > TITLE_MAX) {
+    const separators = [...title.matchAll(/\s+(?:\||—|–|-)\s+/g)];
+    const last = separators.at(-1);
+    // Too little would be left: cut at a word instead (below).
+    if (!last || last.index < 30) break;
+    title = title.slice(0, last.index).trim();
+  }
+  if (title.length <= TITLE_MAX) return title;
+
+  const words = title.slice(0, TITLE_MAX + 1).split(" ");
+  words.pop();
+  return words.join(" ").replace(/[\s,:;|—–-]+$/, "");
+}
+
 export function buildMetadata({
   title,
   description,
@@ -74,7 +98,7 @@ export function buildMetadata({
     // template. Every caller already passes a finished title — an admin-written
     // meta title most of all — and the suffix was pushing those past the length
     // Google shows, and repeating the brand name when the title already had it.
-    title: { absolute: title },
+    title: { absolute: fitTitle(title) },
     description,
     // The page's own keywords lead; the site-wide list follows, deduplicated.
     keywords: [...new Set([...keywords, ...DEFAULT_KEYWORDS].filter(Boolean))],
@@ -88,7 +112,7 @@ export function buildMetadata({
       ? { index: false, follow: false }
       : { index: true, follow: true },
     openGraph: {
-      title,
+      title: fitTitle(title),
       description,
       url,
       siteName: SITE_NAME,

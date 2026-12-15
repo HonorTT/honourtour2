@@ -35,7 +35,7 @@ function GoogleG({ className = "h-5 w-5" }) {
 
 function Heading({ text, highlight }) {
   return (
-    <h2 className="text-[28px] font-extrabold leading-tight tracking-tight text-[#0B3B63] sm:text-[34px]">
+    <h2 className="text-[26px] font-semibold leading-tight text-[#0B3B63] sm:text-[31px]">
       {splitHighlights(text, highlight).map((part, i) =>
         part.hi === undefined ? (
           <span key={i}>{part.text}</span>

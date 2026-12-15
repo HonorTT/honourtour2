@@ -54,14 +54,15 @@ export default function HeroSearchPanel({ destinations = [] }) {
     router.push(activeTab.href ? target : query ? `${target}?${query}` : target);
   }
 
-  const label = "mb-0.5 block text-[12px] font-semibold text-[#64748B]";
-  const value = "w-full bg-transparent text-[14.5px] font-semibold text-[#0F172A] outline-none";
+  const label = "mb-0.5 block text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#94A3B8]";
+  const value = "w-full bg-transparent text-[15.5px] font-semibold text-[#0B2545] outline-none";
+  const icon = "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFF4EA] text-[#E8701F]";
 
   return (
-    <div className="overflow-hidden rounded-[18px] bg-white shadow-[0_18px_50px_rgba(10,32,80,0.22)] sm:rounded-[22px]">
+    <div className="overflow-hidden rounded-[20px] bg-white shadow-[0_30px_70px_rgba(4,20,40,0.28)] ring-1 ring-black/5 sm:rounded-[24px]">
 
       {/* TABS */}
-      <div className="no-scrollbar flex gap-1 overflow-x-auto px-3 pt-3 sm:gap-2 sm:px-4 sm:pt-4">
+      <div className="no-scrollbar flex gap-1 overflow-x-auto border-b border-[#EEF2F6] px-2 sm:gap-4 sm:px-6">
         {TABS.map((item) => {
           const active = item.key === tab;
 
@@ -70,25 +71,25 @@ export default function HeroSearchPanel({ destinations = [] }) {
               key={item.key}
               type="button"
               onClick={() => setTab(item.key)}
-              className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-[13.5px] font-semibold transition ${
+              className={`relative flex shrink-0 items-center gap-2 px-2.5 py-4 sm:px-3 text-[13.5px] font-semibold transition after:absolute after:inset-x-2 after:bottom-0 after:h-[2.5px] after:rounded-full ${
                 active
-                  ? "bg-[#1C7FD6] text-white shadow-[0_6px_16px_rgba(28,127,214,0.3)]"
-                  : "text-[#475569] hover:bg-[#F1F5F9]"
+                  ? "text-[#0B2545] after:bg-[#E8701F]"
+                  : "text-[#64748B] after:bg-transparent hover:text-[#0B2545]"
               }`}
             >
-              <item.icon className="h-4 w-4" />
+              <item.icon className={`h-4 w-4 ${active ? "text-[#E8701F]" : ""}`} />
               {item.label}
             </button>
           );
         })}
       </div>
 
-      <form onSubmit={handleSubmit} className="p-3 sm:p-4">
-        <div className="grid gap-2 lg:flex lg:items-center lg:gap-0">
+      <form onSubmit={handleSubmit} className="p-3 sm:p-5">
+        <div className="grid gap-2 md:grid-cols-3 xl:flex xl:items-center xl:gap-0">
 
           {/* WHERE TO */}
-          <label className="flex items-center gap-3 rounded-[12px] px-3 py-2.5 transition hover:bg-[#F8FAFC] lg:flex-[1.5] lg:px-4">
-            <MapPin className="h-[18px] w-[18px] shrink-0 text-[#F0762B]" />
+          <label className="flex items-center gap-3 rounded-[14px] px-2.5 py-2 transition hover:bg-[#F8FAFC] xl:flex-[1.35] xl:px-3">
+            <span className={icon}><MapPin className="h-[18px] w-[18px]" /></span>
             <span className="min-w-0 flex-1">
               <span className={label}>Where to?</span>
               <select
@@ -107,11 +108,11 @@ export default function HeroSearchPanel({ destinations = [] }) {
             </span>
           </label>
 
-          <span className="hidden w-px shrink-0 bg-[#E5E7EB] lg:block lg:h-10" />
+          <span className="hidden w-px shrink-0 bg-[#E8EDF3] xl:block xl:h-11" />
 
           {/* TRAVEL DATES */}
-          <label className="flex items-center gap-3 rounded-[12px] px-3 py-2.5 transition hover:bg-[#F8FAFC] lg:flex-1 lg:px-4">
-            <CalendarDays className="h-[18px] w-[18px] shrink-0 text-[#F0762B]" />
+          <label className="flex items-center gap-3 rounded-[14px] px-2.5 py-2 transition hover:bg-[#F8FAFC] xl:flex-1 xl:px-3">
+            <span className={icon}><CalendarDays className="h-[18px] w-[18px]" /></span>
             <span className="min-w-0 flex-1">
               <span className={label}>Travel Dates</span>
               <input
@@ -123,11 +124,11 @@ export default function HeroSearchPanel({ destinations = [] }) {
             </span>
           </label>
 
-          <span className="hidden w-px shrink-0 bg-[#E5E7EB] lg:block lg:h-10" />
+          <span className="hidden w-px shrink-0 bg-[#E8EDF3] xl:block xl:h-11" />
 
           {/* TRAVELLERS */}
-          <label className="flex items-center gap-3 rounded-[12px] px-3 py-2.5 transition hover:bg-[#F8FAFC] lg:flex-1 lg:px-4">
-            <UserRound className="h-[18px] w-[18px] shrink-0 text-[#F0762B]" />
+          <label className="flex items-center gap-3 rounded-[14px] px-2.5 py-2 transition hover:bg-[#F8FAFC] xl:flex-[1.25] xl:px-3">
+            <span className={icon}><UserRound className="h-[18px] w-[18px]" /></span>
             <span className="min-w-0 flex-1">
               <span className={label}>Travellers</span>
               <span className="flex items-center gap-1">
@@ -162,7 +163,7 @@ export default function HeroSearchPanel({ destinations = [] }) {
 
           <button
             type="submit"
-            className="flex h-[52px] items-center justify-center gap-2 rounded-[12px] bg-gradient-to-r from-[#FF8A2B] to-[#F0621F] px-7 text-[15px] font-bold text-white shadow-lg shadow-[#FF7A1A]/30 transition duration-200 hover:-translate-y-0.5 hover:brightness-105 lg:ml-3 lg:shrink-0"
+            className="flex h-[56px] items-center justify-center gap-2 rounded-[16px] bg-gradient-to-r from-[#F7923A] via-[#EE7A25] to-[#DC5F12] px-8 text-[15.5px] font-bold text-white shadow-[0_14px_30px_rgba(232,112,31,0.35)] transition duration-200 hover:-translate-y-0.5 hover:brightness-105 md:col-span-3 xl:ml-4 xl:shrink-0"
           >
             <Search className="h-[18px] w-[18px]" />
             {activeTab.href ? `Search ${activeTab.label}` : "Search Holidays"}

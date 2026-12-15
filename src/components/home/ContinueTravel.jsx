@@ -26,7 +26,7 @@ export default function ContinueTravel({ tours, settings = HOME_DEFAULTS }) {
           {continueTravel.tours.map((tour) => (
             <Link
               key={tour.name}
-              href={`/package/${tour.slug}`}
+              href={tour.href || `/package/${tour.slug}`}
               className="group w-full min-w-full flex-shrink-0 snap-start transform-gpu overflow-hidden rounded-[16px] bg-white no-underline shadow-[0_2px_12px_rgba(15,23,42,0.07)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(15,23,42,0.13)] sm:w-auto sm:min-w-0"
             >
               <div className="flex flex-col">

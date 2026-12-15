@@ -1,6 +1,7 @@
 import { db } from "./db.js";
 import { withHomeDefaults } from "@/data/homeDefaults";
 import { getIndiaLinker, placeHref } from "./destinationLinks.js";
+import { getPackageLinker } from "./packageLinks.js";
 
 /* =========================================================
    HOME PAGE CONTENT
@@ -34,6 +35,7 @@ export async function getHomeContent() {
     departureCities,
     settingsRows,
     link,
+    packageHref,
   ] = await Promise.all([
     db.heroCard.findMany(byOrder),
     db.homeDestination.findMany(byOrder),
@@ -51,12 +53,18 @@ export async function getHomeContent() {
     db.departureCity.findMany(byOrder),
     db.homeSettings.findMany({ take: 1 }),
     getIndiaLinker(),
+    getPackageLinker(),
   ]);
 
   // A destination row without its own link goes straight to the admin's page
   // for that place ("Jammu and Kashmir" -> the Kashmir page), not to an old
   // address that only redirects.
   const withLinks = destinations.map((row) => ({ ...row, href: link(row.href || placeHref(row.name)) }));
+
+  // Package cards: a deleted or renamed package must not leave a dead link.
+  // Every card on the home page is about Kashmir, so that page is the fallback.
+  const kashmirPage = link(placeHref("Kashmir"));
+  const withPackageHref = (rows) => rows.map((row) => ({ ...row, href: link(packageHref(row.slug, kashmirPage)) }));
 
   return {
     // Headings, copy and fixed photos (admin: Home Page -> Text & Photos).
@@ -65,13 +73,13 @@ export async function getHomeContent() {
     destinations: withLinks,
     liveTourCards,
     promoSlides,
-    chinaPromoPackages,
+    chinaPromoPackages: withPackageHref(chinaPromoPackages),
     mostLovedPromoDestinations,
-    mostLovedDestinations,
+    mostLovedDestinations: withPackageHref(mostLovedDestinations),
     trustStats,
     trustReviews,
     featuredTours,
-    continueTravelTours,
+    continueTravelTours: withPackageHref(continueTravelTours),
     tourInclusionFeatures,
 
     // the FAQ component wants questions and categories as parallel lists

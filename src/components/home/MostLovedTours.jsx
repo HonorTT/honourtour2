@@ -36,7 +36,7 @@ export default function MostLovedTours({ promoDestinations, destinations, promoS
               {mostLovedTours.destinations.map((dest) => (
                 <Link
                   key={dest.name}
-                  href={`/package/${dest.slug}`}
+                  href={dest.href || `/package/${dest.slug}`}
                   className="group flex h-full min-w-[180px] flex-shrink-0 snap-start transform-gpu cursor-pointer flex-col overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white no-underline transition-all duration-300 hover:-translate-y-1 hover:border-[#17BEBB] hover:shadow-lg sm:min-w-0"
                 >
                   <div className="relative h-[150px] overflow-hidden bg-gradient-to-br from-[#6BA3D0] to-[#4A7BA7]">
