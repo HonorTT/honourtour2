@@ -30,7 +30,6 @@ const config = {
   introExtra:
     "Every Seniors' Special departure is planned with gentler sightseeing schedules, comfortable transport and dedicated tour managers who understand the needs of senior travellers, making every journey enjoyable and stress-free.",
   listing: {
-    liveBadgeLabel: "4 Tours Ongoing in Seniors' Special right now!",
   },
   filters: {
     priceMin: "30,000",

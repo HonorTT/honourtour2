@@ -41,6 +41,9 @@ export default function FeaturedTour({ slides, settings = HOME_DEFAULTS }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, bookingOpen]);
 
+  // Nothing real to show (no live packages / slides in the admin): hide the section.
+  if (!tours.length) return null;
+
   const bookingSummary = {
     slug: slugify(featuredTour.title),
     title: featuredTour.title,
@@ -51,6 +54,7 @@ export default function FeaturedTour({ slides, settings = HOME_DEFAULTS }) {
     guests: 1,
     totalPrice: parsePrice(featuredTour.price),
   };
+
 
   return (
     <section className="px-3 py-12 sm:px-6 sm:py-16 lg:px-8">

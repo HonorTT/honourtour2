@@ -94,7 +94,6 @@ export function getSpecialityConfig(slug, packages = []) {
     intro: `Explore ${name.toLowerCase()} designed around comfort, great value and thoughtfully planned itineraries across India.`,
     introExtra: `Every departure is planned with attentive tour managers, comfortable stays and well-paced sightseeing, making it easy to enjoy a memorable ${name.toLowerCase()} experience.`,
     listing: {
-      liveBadgeLabel: `${Math.max(1, Math.min(3, packageSlugs.length))} Tours Ongoing right now!`,
     },
     filters: {
       priceMin: "25,000",

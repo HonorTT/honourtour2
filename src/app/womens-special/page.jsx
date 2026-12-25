@@ -30,7 +30,6 @@ const config = {
   introExtra:
     "Every Women's Special departure is planned with attentive tour managers, comfortable stays and well-paced sightseeing, making it easy to explore new destinations while making new friends along the way.",
   listing: {
-    liveBadgeLabel: "5 Tours Ongoing in Women's Special right now!",
   },
   filters: {
     priceMin: "30,000",

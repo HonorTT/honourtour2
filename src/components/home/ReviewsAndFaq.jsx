@@ -258,13 +258,14 @@ function FaqList({ questions, settings }) {
 }
 
 export default function ReviewsAndFaq({ reviews, faq, settings = HOME_DEFAULTS }) {
-  const reviewList = reviews?.length ? reviews : homeData.trustReviews.reviews;
+  // Only real (Google) reviews from the database; no made-up fallback.
+  const reviewList = reviews ?? [];
   const questions = faq?.questions?.length ? faq.questions : homeData.faq.questions;
 
   return (
     <section className="px-3 py-12 sm:px-6 sm:py-16 lg:px-8">
       <div className="mx-auto grid w-full max-w-[1280px] items-start gap-10 lg:grid-cols-2 lg:gap-12 [&>*]:min-w-0">
-        <ReviewCard reviews={reviewList} settings={settings} />
+        {reviewList.length > 0 && <ReviewCard reviews={reviewList} settings={settings} />}
         <FaqList questions={questions} settings={settings} />
       </div>
     </section>

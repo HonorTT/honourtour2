@@ -128,7 +128,8 @@ export default function TourCategoryPage({ config, google }) {
           <div className="india-listing-heading">
             <div className="live-tours-badge">
               <span />
-              {config.listing.liveBadgeLabel}
+              {/* The real number of packages on this page (no made-up "tours ongoing" count). */}
+              {config.packages.length} {config.packages.length === 1 ? "tour package" : "tour packages"} to choose from
             </div>
 
             <div className="listing-actions">

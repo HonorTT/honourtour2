@@ -227,7 +227,6 @@ function buildCityConfig(raw, resolve) {
       countLine1: `${raw.packageCount} Holiday`,
       countLine2: `Packages From ${raw.name}`,
       showingLabel: `Showing 1-${resolvedPackages.length} packages from ${raw.packageCount} packages`,
-      liveBadgeLabel: `Tours Ongoing from ${raw.name} right now!`,
     },
     filters: {
       departureCities: [raw.name],
@@ -260,7 +259,7 @@ function buildCityConfig(raw, resolve) {
       title: `Tour Packages From ${raw.name} By Destination`,
       items: resolvedPackages.slice(0, 6).map((pkg) => ({
         name: pkg.title,
-        count: `${pkg.reviews || 0} reviews`,
+        count: pkg.days ? `${pkg.days} days` : "",
         href: `/package/${pkg.slug}`,
       })),
     },

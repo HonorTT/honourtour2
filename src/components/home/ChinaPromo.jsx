@@ -24,6 +24,9 @@ export default function ChinaPromo({ promoPackages, settings = HOME_DEFAULTS }) 
   const goPrev = () => setStart((value) => (value === 0 ? packages.length - 1 : value - 1));
   const goNext = () => setStart((value) => (value + 1) % packages.length);
 
+  // Nothing real to show (no live packages / slides in the admin): hide the section.
+  if (!packages.length) return null;
+
   return (
     <section className="py-12 sm:px-6 sm:py-16 lg:px-8">
       <div className="mx-auto w-full max-w-[1280px]">

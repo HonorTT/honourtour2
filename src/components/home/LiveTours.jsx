@@ -19,13 +19,14 @@ const AUTO_SLIDE_MS = 3000;
 
 export default function LiveTours({ cards, trustReviews, settings = HOME_DEFAULTS }) {
   const s = settings;
-  const reviews = trustReviews?.length ? trustReviews : homeData.trustReviews.reviews;
+  // Only real (Google) reviews from the database; no made-up fallback.
+  const reviews = trustReviews ?? [];
   const liveCards = cards?.length ? cards : homeData.liveTours.cards;
   const [reviewIndex, setReviewIndex] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setReviewIndex((i) => (i + 1) % reviews.length);
+      if (reviews.length > 1) setReviewIndex((i) => (i + 1) % reviews.length);
     }, AUTO_SLIDE_MS);
     return () => clearInterval(timer);
   }, [reviews.length]);
@@ -101,6 +102,7 @@ export default function LiveTours({ cards, trustReviews, settings = HOME_DEFAULT
         </div>
 
         {/* REVIEW STRIP */}
+        {review && (
         <div className="border-t border-white/10 px-5 py-4 sm:px-8 lg:px-10">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
             <CheckCircle className="hidden h-5 w-5 shrink-0 text-emerald-400 sm:block" />
@@ -130,6 +132,7 @@ export default function LiveTours({ cards, trustReviews, settings = HOME_DEFAULT
             </div>
           </div>
         </div>
+        )}
       </div>
     </section>
   );

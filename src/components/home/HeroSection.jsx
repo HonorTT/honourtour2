@@ -8,6 +8,7 @@ import { HOME_DEFAULTS } from "@/data/homeDefaults";
 import { getDestinationHref } from "@/data/destinations";
 import { getDestinationImage } from "@/data/destinationImages";
 import HeroSearchPanel from "./HeroSearchPanel";
+import { GoogleG } from "@/components/common/GoogleReviewsBand";
 
 /* =========================================================
    HERO
@@ -88,20 +89,32 @@ export default function HeroSection({ cards, destinations, settings = HOME_DEFAU
                 {s.heroSubtitle}
               </p>
 
-              {/* GOOGLE RATING */}
+              {/* GOOGLE RATING: styled like Google's own review badge */}
               <a
                 href={s.googleReviewsUrl || "https://www.google.com/maps/search/?api=1&query=Honor+Tour+and+Travels+Srinagar"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 py-1.5 pl-1.5 pr-4 text-[12.5px] text-white no-underline backdrop-blur-md transition hover:bg-white/15"
+                aria-label={`Rated ${rating} out of 5 on Google from ${reviewCount} reviews`}
+                className="mt-5 inline-flex items-center gap-2.5 rounded-full bg-white py-2 pl-2.5 pr-4 text-[#202124] no-underline shadow-[0_2px_10px_rgba(0,0,0,0.25)] transition hover:shadow-[0_4px_18px_rgba(0,0,0,0.35)]"
+                style={{ fontFamily: "Roboto, Arial, sans-serif" }}
               >
-                <span className="rounded-full bg-[#F2C27B] px-2.5 py-1 text-[12.5px] font-bold text-[#061A33]">{rating}</span>
-                <span className="flex gap-0.5 text-[#F2C27B]" aria-hidden>
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-current" strokeWidth={0} />
-                  ))}
+                <GoogleG className="h-[22px] w-[22px] shrink-0" />
+                <span className="text-[16.5px] font-medium leading-none text-[#202124]">{rating}</span>
+                <span className="flex gap-[1px]" aria-hidden>
+                  {[0, 1, 2, 3, 4].map((i) => {
+                    // Each star is filled by its share of the rating (4.8 -> last star 80%).
+                    const fill = Math.max(0, Math.min(1, Number(rating) - i));
+                    return (
+                      <span key={i} className="relative inline-block h-[15px] w-[15px]">
+                        <Star className="absolute inset-0 h-[15px] w-[15px] fill-[#DADCE0] text-[#DADCE0]" strokeWidth={0} />
+                        <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
+                          <Star className="h-[15px] w-[15px] fill-[#FBBC04] text-[#FBBC04]" strokeWidth={0} />
+                        </span>
+                      </span>
+                    );
+                  })}
                 </span>
-                <span className="text-white/85">{reviewCount} Google reviews</span>
+                <span className="text-[13.5px] leading-none text-[#5F6368]">{reviewCount} reviews</span>
               </a>
 
             </div>

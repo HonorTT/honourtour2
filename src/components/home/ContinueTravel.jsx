@@ -12,6 +12,9 @@ export default function ContinueTravel({ tours, settings = HOME_DEFAULTS }) {
     tours: tours?.length ? tours : homeData.continueTravel.tours,
   };
 
+  // Nothing real to show (no live packages / slides in the admin): hide the section.
+  if (!continueTravel.tours.length) return null;
+
   return (
     <section className="bg-[#F7FAFC] px-3 py-12 sm:px-6 sm:py-16 lg:px-8">
       <div className="mx-auto w-full max-w-[1280px]">

@@ -823,7 +823,6 @@ function buildDestinationConfig(raw, catalogue = packages, drafts = null) {
     listing: {
       // The count line and the tab row were dropped; the cards speak for
       // themselves. Only the live badge is left.
-      liveBadgeLabel: `${liveTourCount} Tours Ongoing in ${raw.name} right now!`,
     },
     filters: {
       departureCities: [
@@ -1088,7 +1087,7 @@ function synthesizeDestination(parent, slug, catalogue = packages) {
       title: `${name} Packages By Destination`,
       items: matches.slice(0, 6).map((pkg) => ({
         name: pkg.title,
-        count: `${pkg.reviews || 0} reviews`,
+        count: pkg.days ? `${pkg.days} days` : "",
         href: `/package/${pkg.slug}`,
       })),
     },
