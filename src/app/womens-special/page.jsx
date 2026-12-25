@@ -3,6 +3,7 @@ import Footer from "@/components/layout/Footer";
 import TourCategoryPage from "@/components/tours/TourCategoryPage";
 import { getAllPackages } from "@/lib/packages";
 import JsonLd from "@/components/common/JsonLd";
+import { getGoogleReviews } from "@/lib/googleReviews";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -28,7 +29,6 @@ const config = {
     "Travel with a group of like-minded women on holidays designed around comfort, camaraderie and thoughtfully planned itineraries across India.",
   introExtra:
     "Every Women's Special departure is planned with attentive tour managers, comfortable stays and well-paced sightseeing, making it easy to explore new destinations while making new friends along the way.",
-  reviewsLabel: "3,204 Reviews",
   listing: {
     liveBadgeLabel: "5 Tours Ongoing in Women's Special right now!",
   },
@@ -88,29 +88,7 @@ const config = {
     "Packing guide for group holidays",
     "Stories from our Women's Special travellers",
   ],
-  reviews: [
-    {
-      name: "Sunita",
-      tour: "Women's Special Rajasthan",
-      category: "Women's Special",
-      review:
-        "A wonderful group of women and a beautifully managed tour. Felt completely safe and comfortable throughout the trip.",
-    },
-    {
-      name: "Kavita",
-      tour: "Women's Special Kashmir",
-      category: "Women's Special",
-      review:
-        "The houseboat stay and gardens were magical. Our tour manager took great care of the entire group.",
-    },
-    {
-      name: "Deepa",
-      tour: "Women's Special Delhi Agra",
-      category: "Women's Special",
-      review:
-        "Perfectly planned short trip with great company. Would happily book another Women's Special tour.",
-    },
-  ],
+  reviews: [] /* real Google reviews are shown instead (src/lib/googleReviews.js) */,
   faqHeading: "Women's Special Frequently Asked Questions",
   faqSubheading: "Answers to commonly asked questions about our Women's Special tours.",
   faqs: [
@@ -174,7 +152,7 @@ export default async function WomensSpecialPage() {
       <Navbar />
 
       <main>
-        <TourCategoryPage config={pageConfig} />
+        <TourCategoryPage config={pageConfig} google={await getGoogleReviews()} />
       </main>
 
       <Footer />

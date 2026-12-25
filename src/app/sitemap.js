@@ -1,5 +1,4 @@
 import { SITE_URL } from "@/lib/seo";
-import { getPackageSlugs } from "@/lib/packages";
 import { getDestinationParamsFromDb } from "@/lib/destinations";
 import { getDraftDestinations } from "@/lib/destinationStatus";
 import { getDestinationRecords } from "@/lib/destinations";
@@ -31,10 +30,14 @@ import { getPublishedPosts, postIsoDate } from "@/lib/blog";
    /admin is deliberately absent; robots.txt disallows it.
 ========================================================= */
 
+// lastModified is only sent when the record really has a change date. Stamping
+// every page with "now" told Google that all 119 pages changed on every visit,
+// so it learns to ignore the dates.
 function url(path, { changeFrequency = "weekly", priority = 0.6, lastModified } = {}) {
+  const date = lastModified ? new Date(lastModified) : null;
   return {
     url: `${SITE_URL}${path}`,
-    lastModified: lastModified ? new Date(lastModified) : new Date(),
+    ...(date && !Number.isNaN(date.getTime()) ? { lastModified: date } : {}),
     changeFrequency,
     priority,
   };
@@ -50,7 +53,7 @@ export default async function sitemap() {
   // Paused flights are left out entirely (src/lib/features.js).
   const flightRouteSlugs = FLIGHTS_ENABLED ? await getFlightRouteSlugs() : [];
   const [packages, transportRoutes, hotels, indiaFromDb, citiesFromDb] = await Promise.all([
-    getPackageSlugs(),
+    db.package.findMany({ select: { slug: true, status: true, updatedAt: true, createdAt: true } }),
     db.transportRoute.findMany({ select: { slug: true } }),
     db.hotel.findMany({ select: { slug: true, citySlug: true } }),
     getDestinationParamsFromDb("india"),
@@ -105,11 +108,16 @@ export default async function sitemap() {
   return [
     ...staticPages,
 
-    ...packages.map((pkg) => url(`/package/${pkg.slug}`, { priority: 0.7 })),
+    ...packages
+      .filter((pkg) => pkg.status !== "Hidden")
+      .map((pkg) => url(`/package/${pkg.slug}`, { priority: 0.7, lastModified: pkg.updatedAt || pkg.createdAt })),
 
-    ...posts.map((post) => url(`/blog/${post.slug}`, { priority: 0.6, lastModified: post.updatedAt || postIsoDate(post) })),
+    ...posts.map((post) => url(`/blog/${post.slug}`, { priority: 0.7, lastModified: post.updatedAt || postIsoDate(post) })),
 
-    ...indiaDestinations.map(({ destination }) => url(`/india/${destination}`, { priority: 0.7 })),
+    ...indiaDestinations.map(({ destination }) => {
+      const record = records.find((row) => row.slug === destination);
+      return url(`/india/${destination}`, { priority: 0.7, lastModified: record?.updatedAt || record?.createdAt });
+    }),
 
     ...getSpecialitySlugs().map((category) => url(`/speciality-tours/${category}`, { priority: 0.6 })),
 

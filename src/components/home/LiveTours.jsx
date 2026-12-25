@@ -94,10 +94,6 @@ export default function LiveTours({ cards, trustReviews, settings = HOME_DEFAULT
 
                 <div className="absolute inset-x-3 bottom-2.5">
                   <p className="truncate text-[14px] font-semibold text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.55)]">{card.destination}</p>
-                  <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-light text-white/75">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    {card.liveTourCount} tours live
-                  </p>
                 </div>
               </div>
             ))}

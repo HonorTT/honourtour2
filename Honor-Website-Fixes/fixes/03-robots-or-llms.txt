@@ -1,0 +1,16 @@
+# Honor Tour & Travels
+
+> Travel agency in Srinagar offering Kashmir, Ladakh and other India tour packages, hotels and transport.
+
+## Main pages
+
+- [Kashmir tour packages](https://www.honortourandtravels.com/india/kashmir-tour-packages-srinagar-gulmarg-pahalgam-sonamarg)
+- [Leh Ladakh packages](https://www.honortourandtravels.com/india/leh-ladakh-holiday-packages-for-family-couples-and-groups)
+- [All India tours](https://www.honortourandtravels.com/india)
+- [Contact](https://www.honortourandtravels.com/contact)
+
+## Guides
+
+- [Kashmir by season](https://www.honortourandtravels.com/blog/best-kashmir-tour-packages-by-season)
+- [Gulmarg vs Pahalgam vs Sonmarg](https://www.honortourandtravels.com/blog/gulmarg-vs-pahalgam-vs-sonmarg)
+- [Kashmir packing list](https://www.honortourandtravels.com/blog/kashmir-packing-list)

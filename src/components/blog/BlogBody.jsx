@@ -10,9 +10,34 @@ import Link from "@/components/common/SiteLink";
      - item              a bullet list (one item per line)
      **bold words**
      [link text](/india/kerala-tour-packages)   a link
+     | a | b |           a table (first row = header, a |---| row is skipped)
+
+   Live package numbers, so an article never shows an old price:
+     {{price:slug}}        the package's price, e.g. 8,430
+     {{price:slug:+1800}}  price plus 1,800 (a worked example)
+     {{price:slug:x2}}     price times 2 (for two people)
+     {{days:slug}}  {{nights:slug}}
+   A slug with no live package shows "—" so a wrong number is never printed.
 
    An empty line starts a new paragraph.
 ========================================================= */
+
+const inr = (n) => Number(n).toLocaleString("en-IN");
+
+/** Replaces {{price:slug}}-style tokens with the live package values. */
+function fillPackageTokens(text, packages) {
+  return text.replace(/\{\{(price|days|nights):([a-z0-9-]+)(?::([x+])(\d+))?\}\}/g, (_, field, slug, op, amount) => {
+    const pkg = packages?.[slug];
+    const value = Number(pkg?.[field]);
+    if (!pkg || !Number.isFinite(value) || value <= 0) return "—";
+    if (field !== "price") return String(value);
+    const n = op === "x" ? value * Number(amount) : op === "+" ? value + Number(amount) : value;
+    return inr(n);
+  });
+}
+
+const isTableRow = (line) => /^\s*\|.*\|\s*$/.test(line);
+const cells = (line) => line.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim());
 
 /** Only site paths and web links become links. */
 const safeHref = (href) => (/^(https?:\/\/|\/)/.test(href) ? href : null);
@@ -52,8 +77,8 @@ function Inline({ text }) {
   return parts;
 }
 
-export default function BlogBody({ text = "" }) {
-  const blocks = String(text)
+export default function BlogBody({ text = "", packages = {} }) {
+  const blocks = fillPackageTokens(String(text), packages)
     .replace(/\r\n/g, "\n")
     .split(/\n\s*\n/)
     .map((block) => block.trim())
@@ -77,7 +102,41 @@ export default function BlogBody({ text = "" }) {
           );
         }
 
+        // "# Title" repeats the page heading; the article title is already the H1.
+        if (block.startsWith("# ")) return null;
+
         const lines = block.split("\n");
+        if (lines.length > 1 && lines.every(isTableRow)) {
+          const rows = lines.filter((line) => !/^\s*\|[\s:|-]+\|\s*$/.test(line)).map(cells);
+          const [head, ...body] = rows;
+          return (
+            <div key={index} className="overflow-x-auto rounded-[12px] border border-[#E2E8F0]">
+              <table className="w-full min-w-[480px] border-collapse text-left text-[15px] leading-[1.6]">
+                <thead className="bg-[#F1F5F9] text-[#0B3B63]">
+                  <tr>
+                    {head.map((cell, i) => (
+                      <th key={i} className="px-4 py-3 font-bold">
+                        <Inline text={cell} />
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {body.map((row, r) => (
+                    <tr key={r} className="border-t border-[#E2E8F0]">
+                      {row.map((cell, i) => (
+                        <td key={i} className="px-4 py-3 align-top">
+                          <Inline text={cell} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        }
+
         if (lines.every((line) => /^\s*[-*]\s+/.test(line))) {
           return (
             <ul key={index} className="list-disc space-y-2 pl-6 marker:text-[#17BEBB]">
@@ -87,6 +146,18 @@ export default function BlogBody({ text = "" }) {
                 </li>
               ))}
             </ul>
+          );
+        }
+
+        if (lines.every((line) => /^\s*\d+\.\s+/.test(line))) {
+          return (
+            <ol key={index} className="list-decimal space-y-2 pl-6 marker:font-semibold marker:text-[#0B3B63]">
+              {lines.map((line, i) => (
+                <li key={i}>
+                  <Inline text={line.replace(/^\s*\d+\.\s+/, "")} />
+                </li>
+              ))}
+            </ol>
           );
         }
 

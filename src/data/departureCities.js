@@ -19,7 +19,6 @@ export const rawCities = [
     departures: 1184,
     startingPrice: 30000,
     packageCount: 27,
-    reviewsLabel: "9,240 Reviews",
     intro:
       "Explore thoughtfully planned tour packages from Mumbai covering popular destinations across India. Discover convenient departures, guided sightseeing, comfortable stays and memorable Honor Tour & Travels experiences.",
     introExtra:
@@ -35,8 +34,8 @@ export const rawCities = [
     linkCloudTargets: [
       { name: "Kerala", href: "/india/kerala-tour-packages" },
       { name: "Andaman", href: "/india/andaman-tour-packages" },
-      { name: "Ladakh", href: "/india/leh-ladakh-tour-packages" },
-      { name: "Kashmir", href: "/india/kashmir-tour-packages" },
+      { name: "Ladakh", href: "/india/leh-ladakh-holiday-packages-for-family-couples-and-groups" },
+      { name: "Kashmir", href: "/india/kashmir-tour-packages-srinagar-gulmarg-pahalgam-sonamarg" },
     ],
   },
   {
@@ -45,7 +44,6 @@ export const rawCities = [
     departures: 77,
     startingPrice: 31000,
     packageCount: 12,
-    reviewsLabel: "1,860 Reviews",
     intro:
       "Explore thoughtfully planned tour packages from Pune covering popular destinations across India. Discover convenient departures, guided sightseeing, comfortable stays and memorable Honor Tour & Travels experiences.",
     introExtra:
@@ -58,11 +56,11 @@ export const rawCities = [
       "best-of-shimla",
     ],
     linkCloudTargets: [
-      { name: "Rajasthan", href: "/india/rajasthan-tour-packages" },
-      { name: "Kashmir", href: "/india/kashmir-tour-packages" },
+      { name: "Rajasthan", href: "/india/rajasthan-tour-packages-jaipur-udaipur-jodhpur-jaisalmer-pushkar" },
+      { name: "Kashmir", href: "/india/kashmir-tour-packages-srinagar-gulmarg-pahalgam-sonamarg" },
       { name: "Kerala", href: "/india/kerala-tour-packages" },
       { name: "Andaman", href: "/india/andaman-tour-packages" },
-      { name: "Ladakh", href: "/india/leh-ladakh-tour-packages" },
+      { name: "Ladakh", href: "/india/leh-ladakh-holiday-packages-for-family-couples-and-groups" },
     ],
   },
   {
@@ -71,7 +69,6 @@ export const rawCities = [
     departures: 318,
     startingPrice: 79000,
     packageCount: 18,
-    reviewsLabel: "3,120 Reviews",
     intro:
       "Explore thoughtfully planned tour packages from Ahmedabad covering popular destinations across India. Discover convenient departures, guided sightseeing, comfortable stays and memorable Honor Tour & Travels experiences.",
     introExtra:
@@ -82,9 +79,9 @@ export const rawCities = [
       "best-of-kashmir-tour-package",
     ],
     linkCloudTargets: [
-      { name: "Rajasthan", href: "/india/rajasthan-tour-packages" },
+      { name: "Rajasthan", href: "/india/rajasthan-tour-packages-jaipur-udaipur-jodhpur-jaisalmer-pushkar" },
       { name: "Kerala", href: "/india/kerala-tour-packages" },
-      { name: "Kashmir", href: "/india/kashmir-tour-packages" },
+      { name: "Kashmir", href: "/india/kashmir-tour-packages-srinagar-gulmarg-pahalgam-sonamarg" },
     ],
   },
   {
@@ -93,7 +90,6 @@ export const rawCities = [
     departures: 327,
     startingPrice: 79000,
     packageCount: 19,
-    reviewsLabel: "3,340 Reviews",
     intro:
       "Explore thoughtfully planned tour packages from Hyderabad covering popular destinations across India. Discover convenient departures, guided sightseeing, comfortable stays and memorable Honor Tour & Travels experiences.",
     introExtra:
@@ -107,8 +103,8 @@ export const rawCities = [
     linkCloudTargets: [
       { name: "Kerala", href: "/india/kerala-tour-packages" },
       { name: "Andaman", href: "/india/andaman-tour-packages" },
-      { name: "Kashmir", href: "/india/kashmir-tour-packages" },
-      { name: "Rajasthan", href: "/india/rajasthan-tour-packages" },
+      { name: "Kashmir", href: "/india/kashmir-tour-packages-srinagar-gulmarg-pahalgam-sonamarg" },
+      { name: "Rajasthan", href: "/india/rajasthan-tour-packages-jaipur-udaipur-jodhpur-jaisalmer-pushkar" },
     ],
   },
   {
@@ -117,7 +113,6 @@ export const rawCities = [
     departures: 78,
     startingPrice: 85000,
     packageCount: 14,
-    reviewsLabel: "1,980 Reviews",
     intro:
       "Explore thoughtfully planned tour packages from Bangalore covering popular destinations across India. Discover convenient departures, guided sightseeing, comfortable stays and memorable Honor Tour & Travels experiences.",
     introExtra:
@@ -131,8 +126,8 @@ export const rawCities = [
     linkCloudTargets: [
       { name: "Kerala", href: "/india/kerala-tour-packages" },
       { name: "Andaman", href: "/india/andaman-tour-packages" },
-      { name: "Ladakh", href: "/india/leh-ladakh-tour-packages" },
-      { name: "Kashmir", href: "/india/kashmir-tour-packages" },
+      { name: "Ladakh", href: "/india/leh-ladakh-holiday-packages-for-family-couples-and-groups" },
+      { name: "Kashmir", href: "/india/kashmir-tour-packages-srinagar-gulmarg-pahalgam-sonamarg" },
     ],
   },
   {
@@ -141,7 +136,6 @@ export const rawCities = [
     departures: 322,
     startingPrice: 79000,
     packageCount: 16,
-    reviewsLabel: "2,760 Reviews",
     intro:
       "Explore thoughtfully planned tour packages from Kolkata covering popular destinations across India. Discover convenient departures, guided sightseeing, comfortable stays and memorable Honor Tour & Travels experiences.",
     introExtra:
@@ -154,7 +148,7 @@ export const rawCities = [
     linkCloudTargets: [
       { name: "Andaman", href: "/india/andaman-tour-packages" },
       { name: "Kerala", href: "/india/kerala-tour-packages" },
-      { name: "Kashmir", href: "/india/kashmir-tour-packages" },
+      { name: "Kashmir", href: "/india/kashmir-tour-packages-srinagar-gulmarg-pahalgam-sonamarg" },
       { name: "North East", href: "/india/north-east-tour-packages" },
     ],
   },
@@ -164,7 +158,6 @@ export const rawCities = [
     departures: 337,
     startingPrice: 77000,
     packageCount: 22,
-    reviewsLabel: "3,580 Reviews",
     intro:
       "Explore thoughtfully planned tour packages from Delhi covering popular destinations across India. Discover convenient departures, guided sightseeing, comfortable stays and memorable Honor Tour & Travels experiences.",
     introExtra:
@@ -177,10 +170,10 @@ export const rawCities = [
       "best-of-andaman-tour-package",
     ],
     linkCloudTargets: [
-      { name: "Kashmir", href: "/india/kashmir-tour-packages" },
-      { name: "Ladakh", href: "/india/leh-ladakh-tour-packages" },
-      { name: "Rajasthan", href: "/india/rajasthan-tour-packages" },
-      { name: "Shimla", href: "/india/shimla-tour-packages" },
+      { name: "Kashmir", href: "/india/kashmir-tour-packages-srinagar-gulmarg-pahalgam-sonamarg" },
+      { name: "Ladakh", href: "/india/leh-ladakh-holiday-packages-for-family-couples-and-groups" },
+      { name: "Rajasthan", href: "/india/rajasthan-tour-packages-jaipur-udaipur-jodhpur-jaisalmer-pushkar" },
+      { name: "Shimla", href: "/india/himachal-tour-packages-for-family-couples-groups?city=Shimla" },
       { name: "Andaman", href: "/india/andaman-tour-packages" },
     ],
   },
@@ -190,7 +183,6 @@ export const rawCities = [
     departures: 296,
     startingPrice: 85000,
     packageCount: 15,
-    reviewsLabel: "2,410 Reviews",
     intro:
       "Explore thoughtfully planned tour packages from Indore covering popular destinations across India. Discover convenient departures, guided sightseeing, comfortable stays and memorable Honor Tour & Travels experiences.",
     introExtra:
@@ -203,8 +195,8 @@ export const rawCities = [
       "best-of-andaman-tour-package",
     ],
     linkCloudTargets: [
-      { name: "Rajasthan", href: "/india/rajasthan-tour-packages" },
-      { name: "Kashmir", href: "/india/kashmir-tour-packages" },
+      { name: "Rajasthan", href: "/india/rajasthan-tour-packages-jaipur-udaipur-jodhpur-jaisalmer-pushkar" },
+      { name: "Kashmir", href: "/india/kashmir-tour-packages-srinagar-gulmarg-pahalgam-sonamarg" },
       { name: "Kerala", href: "/india/kerala-tour-packages" },
       { name: "Delhi Agra", href: "/india/delhi-tour-packages" },
       { name: "Andaman", href: "/india/andaman-tour-packages" },
@@ -216,10 +208,13 @@ export const rawCities = [
    BUILD TourCategoryPage-COMPATIBLE CONFIG
 ========================================================= */
 
-function buildCityConfig(raw) {
-  const resolvedPackages = raw.packageSlugs
-    .map((slug) => packages.find((item) => item.slug === slug))
-    .filter(Boolean);
+// `resolve` turns a slug into the live package (following renames); without it
+// the static file is used, which is only a fallback and can be out of date.
+function buildCityConfig(raw, resolve) {
+  const find = resolve ?? ((slug) => packages.find((item) => item.slug === slug));
+  const resolvedPackages = [...new Map(
+    (raw.packageSlugs ?? []).map(find).filter(Boolean).map((pkg) => [pkg.slug, pkg]),
+  ).values()];
 
   return {
     slug: raw.slug,
@@ -227,7 +222,6 @@ function buildCityConfig(raw) {
     heading: `Tour Packages From ${raw.name}`,
     intro: raw.intro,
     introExtra: raw.introExtra,
-    reviewsLabel: raw.reviewsLabel,
     tabs: [`All Packages (${raw.packageCount})`, "India", "World", "Family", "Honeymoon"],
     listing: {
       countLine1: `${raw.packageCount} Holiday`,
@@ -289,26 +283,7 @@ function buildCityConfig(raw) {
       `Family tour ideas from ${raw.name}`,
       `Travel tips before booking from ${raw.name}`,
     ],
-    reviews: [
-      {
-        name: "Priya",
-        tour: `Tour from ${raw.name}`,
-        category: "Group Tour",
-        review: `A wonderful and well-managed holiday booked from ${raw.name}. Everything from pickup to sightseeing was planned perfectly.`,
-      },
-      {
-        name: "Rohan",
-        tour: `Tour from ${raw.name}`,
-        category: "Family",
-        review: `Our tour manager took great care of the group throughout the trip booked from ${raw.name}. Highly recommended.`,
-      },
-      {
-        name: "Anjali",
-        tour: `Tour from ${raw.name}`,
-        category: "Group Tour",
-        review: `Excellent experience with great hotels, sightseeing and transportation, all departing conveniently from ${raw.name}.`,
-      },
-    ],
+    reviews: [] /* real Google reviews are shown instead (src/lib/googleReviews.js) */,
     faqHeading: `From ${raw.name} Frequently Asked Questions`,
     faqSubheading: "We help you prepare for your trip and answer commonly asked questions.",
     faqs: [
@@ -346,12 +321,12 @@ export function getDepartureCities() {
   return rawCities;
 }
 
-export function getDepartureCity(slug, records) {
+export function getDepartureCity(slug, records, resolve) {
   // `records` comes from the departureCity collection; this file is the fallback.
   const source = records?.length ? records : rawCities;
   const raw = source.find((item) => item.slug === slug);
   if (!raw) return null;
-  return { raw, config: buildCityConfig(raw) };
+  return { raw, config: buildCityConfig(raw, resolve) };
 }
 
 export function getDepartureCityParams() {

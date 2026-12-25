@@ -93,7 +93,6 @@ export function getSpecialityConfig(slug, packages = []) {
     hiddenSections: ["regions", "interests", "seasons", "durations", "blogs"],
     intro: `Explore ${name.toLowerCase()} designed around comfort, great value and thoughtfully planned itineraries across India.`,
     introExtra: `Every departure is planned with attentive tour managers, comfortable stays and well-paced sightseeing, making it easy to enjoy a memorable ${name.toLowerCase()} experience.`,
-    reviewsLabel: `${800 + packageSlugs.length * 40} Reviews`,
     listing: {
       liveBadgeLabel: `${Math.max(1, Math.min(3, packageSlugs.length))} Tours Ongoing right now!`,
     },
@@ -125,26 +124,7 @@ export function getSpecialityConfig(slug, packages = []) {
       packages: resolvedPackages.slice(0, 4),
     },
     blogs: [],
-    reviews: [
-      {
-        name: "Anita",
-        tour: name,
-        category: "Group Tour",
-        review: `A wonderful and well-managed ${name.toLowerCase()} experience. Everything from hotels to sightseeing was planned perfectly.`,
-      },
-      {
-        name: "Rakesh",
-        tour: name,
-        category: "Group Tour",
-        review: `Our tour manager took great care of the group throughout the trip. Highly recommended for ${name.toLowerCase()}.`,
-      },
-      {
-        name: "Sneha",
-        tour: name,
-        category: "Group Tour",
-        review: "Excellent experience with great hotels, sightseeing and transportation.",
-      },
-    ],
+    reviews: [] /* real Google reviews are shown instead (src/lib/googleReviews.js) */,
     faqHeading: `${name} Frequently Asked Questions`,
     faqSubheading: `Answers to commonly asked questions about our ${name.toLowerCase()}.`,
     faqs: [

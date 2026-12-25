@@ -6,6 +6,8 @@ import TourCategoryPage from "@/components/tours/TourCategoryPage";
 import { getDepartureCity, getDepartureCityParams } from "@/data/departureCities";
 import { getDepartureCityRecords, getDepartureCityParamsFromDb } from "@/lib/departureCities";
 import JsonLd from "@/components/common/JsonLd";
+import { getPackageCatalogue } from "@/lib/packageLinks";
+import { getGoogleReviews } from "@/lib/googleReviews";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -28,14 +30,16 @@ export async function generateMetadata({ params }) {
 
   return buildMetadata({
     title: `Tour Packages From ${result.raw.name} | Honor Tour & Travels`,
-    description: `Explore all-inclusive tour packages from ${result.raw.name} with India holidays, guided tours, sightseeing, stays and convenient departures with Honor Tour & Travels.`,
+    description: `Explore tour packages from ${result.raw.name} with India holidays, guided tours, sightseeing, stays and convenient departures with Honor Tour & Travels.`,
     path: `/tour-packages-from-${city}`,
   });
 }
 
 export default async function DepartureCityPage({ params }) {
   const { city } = await params;
-  const result = getDepartureCity(city, await getDepartureCityRecords());
+  const [records, { resolve }] = await Promise.all([getDepartureCityRecords(), getPackageCatalogue()]);
+  // Cards come from the live package records, so price and days match the page they open.
+  const result = getDepartureCity(city, records, resolve);
 
   if (!result) {
     notFound();
@@ -52,7 +56,7 @@ export default async function DepartureCityPage({ params }) {
       <Navbar />
 
       <main>
-        <TourCategoryPage config={result.config} />
+        <TourCategoryPage config={result.config} google={await getGoogleReviews()} />
       </main>
 
       <Footer />

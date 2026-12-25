@@ -11,6 +11,8 @@ import { getDraftDestinations } from "@/lib/destinationStatus";
 import { getDestinationParamsFromDb, getDestinationRecords } from "@/lib/destinations";
 import { getAllPackages } from "@/lib/packages";
 import JsonLd from "@/components/common/JsonLd";
+import { getPackageCatalogue } from "@/lib/packageLinks";
+import { getGoogleReviews } from "@/lib/googleReviews";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -80,7 +82,8 @@ export default async function IndiaDestinationPage({ params }) {
   if (ownPage && drafts.slugs.includes(ownPage)) notFound();
   if (ownPage) permanentRedirect(`/india/${ownPage}`);
 
-  const result = getDestination("india", destination, records, await getAllPackages());
+  const { all, resolve } = await getPackageCatalogue();
+  const result = getDestination("india", destination, records, Object.assign(all, { resolve }));
 
   if (!result) {
     notFound();
@@ -98,7 +101,7 @@ export default async function IndiaDestinationPage({ params }) {
       <Navbar />
 
       <main>
-        <TourCategoryPage config={result.config} />
+        <TourCategoryPage config={result.config} google={await getGoogleReviews()} />
       </main>
 
       <Footer />

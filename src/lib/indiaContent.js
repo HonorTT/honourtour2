@@ -3,6 +3,7 @@ import { isDraftedPlace } from "@/data/draftFilter";
 import { getDraftDestinations } from "./destinationStatus.js";
 import { getIndiaLinker, placeHref } from "./destinationLinks.js";
 import { getPackageLinker } from "./packageLinks.js";
+import { getGoogleReviews } from "./googleReviews.js";
 
 /* =========================================================
    /india PAGE CONTENT
@@ -28,7 +29,7 @@ function groupBy(rows, key, pick) {
 const CITY_GROUPS = new Set(["city", "state"]);
 
 export async function getIndiaContent() {
-  const [link, drafts, zoneCardRows, tileRows, interests, durations, blogs, reviews, faqs, packageHref] = await Promise.all([
+  const [link, drafts, zoneCardRows, tileRows, interests, durations, blogs, google, faqs, packageHref] = await Promise.all([
     getIndiaLinker(),
     getDraftDestinations(),
     db.indiaZoneCard.findMany(byOrder),
@@ -36,7 +37,7 @@ export async function getIndiaContent() {
     db.indiaExploreInterest.findMany(byOrder),
     db.indiaExploreDuration.findMany(byOrder),
     db.indiaBlog.findMany(byOrder),
-    db.indiaReview.findMany(byOrder),
+    getGoogleReviews(),
     db.indiaFaq.findMany(byOrder),
     getPackageLinker(),
   ]);
@@ -67,7 +68,8 @@ export async function getIndiaContent() {
     })),
     durations: durations.map((item) => ({ ...item, href: link(packageHref(item.slug, "/india")) })),
     blogs,
-    reviews,
+    // Real Google reviews; the old India review collection held template text.
+    google,
     faqs,
   };
 }

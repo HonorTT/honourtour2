@@ -1,7 +1,7 @@
 import { db } from "./db.js";
 import { withHomeDefaults } from "@/data/homeDefaults";
 import { getIndiaLinker, placeHref } from "./destinationLinks.js";
-import { getPackageLinker } from "./packageLinks.js";
+import { cardFieldsFromPackage, getPackageLinker } from "./packageLinks.js";
 
 /* =========================================================
    HOME PAGE CONTENT
@@ -61,10 +61,17 @@ export async function getHomeContent() {
   // address that only redirects.
   const withLinks = destinations.map((row) => ({ ...row, href: link(row.href || placeHref(row.name)) }));
 
-  // Package cards: a deleted or renamed package must not leave a dead link.
-  // Every card on the home page is about Kashmir, so that page is the fallback.
-  const kashmirPage = link(placeHref("Kashmir"));
-  const withPackageHref = (rows) => rows.map((row) => ({ ...row, href: link(packageHref(row.slug, kashmirPage)) }));
+  // Package cards read their name, days, price and link from the package
+  // record itself, so a card can never show another price than the page it
+  // opens. A card whose package was deleted is left out instead of pointing
+  // at a 404.
+  const withPackageHref = (rows) =>
+    rows.flatMap((row) => {
+      const pkg = packageHref.lookup(row.slug);
+      if (!pkg) return [];
+      const { name, daysLabel, priceLabel } = cardFieldsFromPackage(pkg);
+      return [{ ...row, slug: pkg.slug, href: `/package/${pkg.slug}`, name, days: daysLabel, duration: daysLabel, price: priceLabel, guests: null }];
+    });
 
   return {
     // Headings, copy and fixed photos (admin: Home Page -> Text & Photos).

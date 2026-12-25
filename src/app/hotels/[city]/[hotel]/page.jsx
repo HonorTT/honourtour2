@@ -12,7 +12,6 @@ import HotelBookingCard from "@/components/hotels/HotelBookingCard";
 import HotelAmenities from "@/components/hotels/HotelAmenities";
 import HotelRoomList from "@/components/hotels/HotelRoomList";
 import HotelLocation from "@/components/hotels/HotelLocation";
-import HotelReviews from "@/components/hotels/HotelReviews";
 import HotelPolicies from "@/components/hotels/HotelPolicies";
 import { db } from "@/lib/db";
 import JsonLd from "@/components/common/JsonLd";
@@ -76,8 +75,6 @@ export default async function HotelDetailPage({ params }) {
             description: hotel.description,
             image: hotel.image,
             address: hotel.address,
-            rating: hotel.rating,
-            reviewCount: hotel.reviewCount,
             pricePerNight: hotel.pricePerNight,
             path: `/hotels/${hotel.citySlug}/${hotel.slug}`,
           }),
@@ -169,7 +166,6 @@ export default async function HotelDetailPage({ params }) {
         {/* =====================================================
             REVIEWS
         ===================================================== */}
-        <HotelReviews rating={hotel.rating} reviewCount={hotel.reviewCount} />
 
         {/* =====================================================
             POLICIES

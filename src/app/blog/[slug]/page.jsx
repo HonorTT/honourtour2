@@ -11,6 +11,7 @@ import EnquiryTrigger from "@/components/common/EnquiryTrigger";
 import { SITE_NAME, SITE_URL, buildMetadata, breadcrumbSchema } from "@/lib/seo";
 import { formatPostDate, getPublishedPost, getPublishedPosts, postIsoDate, readingMinutes } from "@/lib/blog";
 import { getDestinationImage } from "@/data/destinationImages";
+import { getAllPackages } from "@/lib/packages";
 
 export async function generateStaticParams() {
   const posts = await getPublishedPosts();
@@ -42,7 +43,10 @@ export default async function BlogPostPage({ params }) {
 
   const cover = post.coverImage || getDestinationImage(post.title);
   const date = formatPostDate(post);
-  const more = (await getPublishedPosts()).filter((item) => item.slug !== post.slug).slice(0, 3);
+  const [allPosts, packageList] = await Promise.all([getPublishedPosts(), getAllPackages()]);
+  const more = allPosts.filter((item) => item.slug !== post.slug).slice(0, 3);
+  // Live package numbers for {{price:slug}} tokens in the article text.
+  const packages = Object.fromEntries(packageList.map((pkg) => [pkg.slug, pkg]));
 
   return (
     <>
@@ -61,8 +65,12 @@ export default async function BlogPostPage({ params }) {
             image: cover.startsWith("http") ? cover : `${SITE_URL}${cover}`,
             datePublished: postIsoDate(post),
             dateModified: post.updatedAt ? new Date(post.updatedAt).toISOString() : postIsoDate(post),
-            author: { "@type": post.author ? "Person" : "Organization", name: post.author || SITE_NAME },
-            publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+            // A named team member is a Person; the company name stays an Organization.
+            author:
+              post.author && post.author !== SITE_NAME && !/travels?$/i.test(post.author)
+                ? { "@type": "Person", name: post.author }
+                : { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+            publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/uploads/brand/logo.png` } },
             mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
           },
         ]}
@@ -109,7 +117,7 @@ export default async function BlogPostPage({ params }) {
               <p className="mb-7 border-l-4 border-[#17BEBB] pl-4 text-[18px] leading-relaxed text-[#0F172A]">{post.excerpt}</p>
             )}
 
-            <BlogBody text={post.body} />
+            <BlogBody text={post.body} packages={packages} />
 
             {Array.isArray(post.tags) && post.tags.length > 0 && (
               <div className="mt-9 flex flex-wrap gap-2">

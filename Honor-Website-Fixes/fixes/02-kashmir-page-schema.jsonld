@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://www.honortourandtravels.com/india/kashmir-tour-packages-srinagar-gulmarg-pahalgam-sonamarg#page",
+  "url": "https://www.honortourandtravels.com/india/kashmir-tour-packages-srinagar-gulmarg-pahalgam-sonamarg",
+  "name": "Kashmir Tour Packages",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Honor Tour & Travels",
+    "url": "https://www.honortourandtravels.com/"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 12,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://www.honortourandtravels.com/package/kashmir-tour-package-srinagar-gulmarg-pahalgam-sonamarg",
+        "name": "Kashmir Tour Package | Srinagar, Gulmarg, Pahalgam & Sonamarg"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://www.honortourandtravels.com/package/kashmir-trip-package-6d-5n-srinagar-gulmarg-pahalgam",
+        "name": "Kashmir Trip Package 6D/5N | Srinagar, Gulmarg, Pahalgam"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://www.honortourandtravels.com/package/leh-ladakh-kashmir-tour-package-9-days-8-nights-srinagar-to-leh",
+        "name": "Leh Ladakh Kashmir Tour Package 9 Days 8 Nights: Srinagar to Leh"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://www.honortourandtravels.com/package/kashmir-group-tour-packages-6-days-5-nights",
+        "name": "Kashmir Group Tour Package  | 6 Days  5 Nights"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://www.honortourandtravels.com/package/kashmir-tour-packages-for-couples",
+        "name": "Kashmir Tour Packages For Couples"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "url": "https://www.honortourandtravels.com/package/bes-kashmir-honeymoon-package-best-kashmir-couple-tour",
+        "name": "Best Kashmir Honeymoon Package | Best Kashmir Couple Tour"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "url": "https://www.honortourandtravels.com/package/best-kashmir-trip-package-5-days-4-ights-srinagar-gulmarg-pahalgam",
+        "name": "Best Kashmir Trip Package | 5 Days 4 Nights | Srinagar, Gulmarg & Pahalgam"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "url": "https://www.honortourandtravels.com/package/best-kashmir-holiday-packages-special-official-trip-package",
+        "name": "Best Kashmir Holiday Packages | Special official trip package"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "url": "https://www.honortourandtravels.com/package/best-tour-packages-for-kashmir-6-days-5-nights-best-tour-packages",
+        "name": "Best Tour Packages For Kashmir | 6 Days 5 Nights Best Tour Package"
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "url": "https://www.honortourandtravels.com/package/trip-to-kashmir-package-5-days-4-nights",
+        "name": "Trip To Kashmir Package | 5 Days 4 Nights"
+      },
+      {
+        "@type": "ListItem",
+        "position": 11,
+        "url": "https://www.honortourandtravels.com/package/jammu-kashmir-tour-package-kashmir-tourism-packages",
+        "name": "Jammu & Kashmir Tour Package | Kashmir Tourism Packages"
+      },
+      {
+        "@type": "ListItem",
+        "position": 12,
+        "url": "https://www.honortourandtravels.com/package/best-kashmir-family-tour-package-7-days-family-trip",
+        "name": "Best Kashmir Family Tour Package | 7 Days Family Trip"
+      }
+    ]
+  }
+}

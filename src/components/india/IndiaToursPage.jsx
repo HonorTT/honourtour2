@@ -2,14 +2,13 @@
 
 "use client";
 
-"use client";
-
 import { useState } from "react";
-import { ChevronDown, Star } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import IndiaTourListing from "./IndiaTourListing";
 import IndiaTourZones from "./IndiaTourZones";
 import IndiaTourExplore from "./IndiaTourExplore";
 import IndiaTourBottom from "./IndiaTourBottom";
+import { GoogleRatingChip } from "@/components/common/GoogleReviewsBand";
 
 export default function IndiaToursPage({ catalog = [], content = {} }) {
   const [showMore, setShowMore] = useState(false);
@@ -59,24 +58,8 @@ export default function IndiaToursPage({ catalog = [], content = {} }) {
               />
             </button>
 
-            {/* RATING */}
-            <div className="india-rating">
-              <div className="india-stars">
-                {[1, 2, 3, 4, 5].map((item) => (
-                  <Star
-                    key={item}
-                    size={15}
-                    fill="currentColor"
-                  />
-                ))}
-              </div>
-
-              <strong>5</strong>
-
-              <span className="rating-divider" />
-
-              <a href="#reviews">11,004 Reviews</a>
-            </div>
+            {/* RATING: the real Google rating */}
+            <GoogleRatingChip google={content.google} className="india-rating mt-3 text-[#0F172A]" />
           </div>
         </div>
       </section>
@@ -107,7 +90,7 @@ export default function IndiaToursPage({ catalog = [], content = {} }) {
          blogs={content.blogs}
        />
 
-       <IndiaTourBottom reviews={content.reviews} faqs={content.faqs} />
+       <IndiaTourBottom google={content.google} faqs={content.faqs} />
     </div>
   );
 }

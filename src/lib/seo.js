@@ -1,3 +1,4 @@
+import { CONTACT } from "./contact.js";
 /* =========================================================
    SITE URL
    Every canonical tag, the sitemap and robots.txt are built
@@ -166,7 +167,7 @@ export function tourSchema({ title, description, image, price, path, days }) {
   };
 }
 
-export function hotelSchema({ name, description, image, address, rating, reviewCount, pricePerNight, path }) {
+export function hotelSchema({ name, description, image, address, pricePerNight, path }) {
   return {
     "@context": "https://schema.org",
     "@type": "Hotel",
@@ -179,15 +180,6 @@ export function hotelSchema({ name, description, image, address, rating, reviewC
       streetAddress: address,
       addressCountry: "IN",
     },
-    ...(rating
-      ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: rating,
-            reviewCount: reviewCount || 1,
-          },
-        }
-      : {}),
     ...(pricePerNight
       ? {
           priceRange: `₹${pricePerNight}`,
@@ -209,14 +201,23 @@ export function faqSchema(items) {
   };
 }
 
+/* The one TravelAgency block for the site (home page). Address, map position
+   and opening hours are added once the owner confirms them (see
+   Honor-Website-Fixes/fixes/01-organization-schema.jsonld); nothing unconfirmed
+   is sent to Google. */
 export function organizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
+    "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
-    url: SITE_URL,
-    logo: `${SITE_URL}/favicon.ico`,
-    sameAs: [],
+    alternateName: "Honor Tour and Travels",
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}/uploads/brand/logo.png`,
+    image: `${SITE_URL}/og-default.jpg`,
+    telephone: CONTACT.phone,
+    email: CONTACT.email,
+    areaServed: { "@type": "Country", name: "India" },
   };
 }
 

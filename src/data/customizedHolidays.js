@@ -15,11 +15,11 @@ export const CUSTOMIZED_HOLIDAYS_MENU = {
   indiaHolidays: {
     heading: "India Holidays",
     items: [
-      { name: "Kashmir", href: "/india/kashmir-tour-packages" },
+      { name: "Kashmir", href: "/india/kashmir-tour-packages-srinagar-gulmarg-pahalgam-sonamarg" },
       { name: "Kerala", href: "/india/kerala-tour-packages" },
-      { name: "Rajasthan", href: "/india/rajasthan-tour-packages" },
+      { name: "Rajasthan", href: "/india/rajasthan-tour-packages-jaipur-udaipur-jodhpur-jaisalmer-pushkar" },
       { name: "Goa", href: "/india/goa-tour-packages" },
-      { name: "Himachal Pradesh", href: "/india/himachal-pradesh-tour-packages" },
+      { name: "Himachal Pradesh", href: "/india/himachal-tour-packages-for-family-couples-groups" },
       { name: "Andaman", href: "/india/andaman-tour-packages" },
       { name: "North East India", href: "/india/east-and-north-east-india-tour-packages" },
     ],

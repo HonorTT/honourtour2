@@ -60,7 +60,8 @@ export default function MostLovedTours({ promoDestinations, destinations, promoS
 
                   <div className="flex flex-1 items-center justify-center bg-white py-1.5 text-center">
                     <p className="text-[12px] text-[#60646C] sm:text-[13px]">
-                      {dest.guests} guests travelled
+                      {/* days and price come from the package record; the old made-up traveller count is gone */}
+                      {[dest.days, dest.price && `from ${dest.price}`].filter(Boolean).join(" · ")}
                     </p>
                   </div>
                 </Link>

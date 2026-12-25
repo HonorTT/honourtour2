@@ -41,9 +41,12 @@ import FeatureItem from "@/components/package/FeatureItem";
 import TourPackageCard from "@/components/tours/TourPackageCard";
 import { toCardItem } from "@/components/tours/tourUtils";
 import JsonLd from "@/components/common/JsonLd";
+import GoogleReviewsBand from "@/components/common/GoogleReviewsBand";
+import { getGoogleReviews } from "@/lib/googleReviews";
 import FAQAccordion from "@/components/common/FAQAccordion";
 import { withPackageDefaults } from "@/lib/packageDefaults";
 import { resolveSlug } from "@/lib/slugHistory";
+import { RETIRED_PACKAGES } from "@/data/retiredPackages";
 import { buildMetadata, breadcrumbSchema, faqSchema, tourSchema } from "@/lib/seo";
 import { isDraftedPlace } from "@/data/draftFilter";
 import { getDraftDestinations } from "@/lib/destinationStatus";
@@ -110,19 +113,28 @@ export async function generateMetadata({ params }) {
 export default async function PackageDetailPage({ params }) {
   const { slug } = await params;
 
-  const stored = await getPackageBySlug(slug);
+  const [stored, google] = await Promise.all([getPackageBySlug(slug), getGoogleReviews()]);
 
   if (!stored) {
     // The tour may simply have been renamed — send the old link to the new one
     // instead of a dead end.
+    // Only follow a rename to a package that still exists; an old rename can
+    // point at a package that was deleted later.
     const renamed = await resolveSlug("package", slug);
-    if (renamed) permanentRedirect(`/package/${renamed}`);
+    const target = renamed ? await getPackageBySlug(renamed) : null;
+    if (target && target.status !== "Hidden") permanentRedirect(`/package/${renamed}`);
+
+    // A deleted package: send its old address to the closest live page.
+    if (RETIRED_PACKAGES[slug]) permanentRedirect(RETIRED_PACKAGES[slug]);
 
     notFound();
   }
 
   // A hidden package has no public page, even from an old link.
-  if (stored.status === "Hidden") notFound();
+  if (stored.status === "Hidden") {
+    if (RETIRED_PACKAGES[slug]) permanentRedirect(RETIRED_PACKAGES[slug]);
+    notFound();
+  }
 
   // Standard content fills whatever the admin has not written, so the page
   // and the edit form show exactly the same text.
@@ -312,21 +324,6 @@ export default async function PackageDetailPage({ params }) {
                     <span className="text-[#CBD5E1]">•</span>
                     <span>{tour.cities} Cities</span>
                   </div>
-
-                  {/* RATING */}
-                  {tour.rating && tour.reviews ? (
-                    <div className="mt-3 flex items-center gap-2">
-                      <div className="flex text-[#ff9800]">
-                        {[1, 2, 3, 4, 5].map((star) => (
-                          <Star key={star} size={13} fill="currentColor" />
-                        ))}
-                      </div>
-
-                      <strong className="text-[12px]">{tour.rating}</strong>
-
-                      <span className="text-[12px] text-[#64748B]">({tour.reviews} Reviews)</span>
-                    </div>
-                  ) : null}
 
                   <p className="mt-4 max-w-[750px] text-[14px] leading-[1.65] text-[#475569]">
                     {tour.description}
@@ -752,40 +749,7 @@ export default async function PackageDetailPage({ params }) {
             REVIEWS
         =================================================== */}
 
-        <section className="bg-[#0c2235]">
-          <div className="mx-auto max-w-[1280px] px-4 py-8 text-white sm:px-6 sm:py-12">
-            <div className="text-center">
-              <h2 className="text-[20px] font-bold sm:text-[26px]">Honor Tour & Travels tour reviews</h2>
-
-              <p className="mt-1.5 text-[13px] text-white/70">
-                What our guests say about their travel experience
-              </p>
-            </div>
-
-            <div className="mt-8 flex gap-4 overflow-x-auto pb-2 no-scrollbar snap-x snap-mandatory md:grid md:overflow-visible md:grid-cols-3">
-              {[
-                "A wonderful and well-managed tour. Everything was planned perfectly.",
-                "The itinerary was comfortable and our tour manager was extremely helpful.",
-                "Excellent experience with great hotels, sightseeing and transportation.",
-              ].map((review, index) => (
-                <div
-                  key={review}
-                  className="min-w-[260px] max-w-[260px] shrink-0 snap-start rounded-[14px] bg-white p-5 text-[#0F172A] shadow-[0_4px_16px_rgba(0,0,0,0.15)] md:min-w-0 md:max-w-none"
-                >
-                  <div className="flex text-[#ff9800]">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <Star key={star} size={13} fill="currentColor" />
-                    ))}
-                  </div>
-
-                  <p className="mt-3 text-[13px] leading-[1.6] text-[#475569]">&quot;{review}&quot;</p>
-
-                  <p className="mt-4 text-[13px] font-semibold text-[#0F172A]">Guest {index + 1}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <GoogleReviewsBand google={google} />
 
       </main>
 

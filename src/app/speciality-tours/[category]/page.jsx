@@ -5,6 +5,7 @@ import TourCategoryPage from "@/components/tours/TourCategoryPage";
 import { getSpecialityConfig, getSpecialitySlugs } from "@/data/specialityTours";
 import { getAllPackages } from "@/lib/packages";
 import JsonLd from "@/components/common/JsonLd";
+import { getGoogleReviews } from "@/lib/googleReviews";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -50,7 +51,7 @@ export default async function SpecialityCategoryPage({ params }) {
       <Navbar />
 
       <main>
-        <TourCategoryPage config={config} />
+        <TourCategoryPage config={config} google={await getGoogleReviews()} />
       </main>
 
       <Footer />

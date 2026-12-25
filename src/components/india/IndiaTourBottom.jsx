@@ -2,49 +2,21 @@
 
 "use client";
 
+import GoogleReviewsBand from "@/components/common/GoogleReviewsBand";
+
 import { CONTACT } from "@/lib/contact";
 
-import CardRail from "@/components/common/CardRail";
 
 import { useState } from "react";
 
 import {
   ChevronDown,
   ChevronUp,
-  Star,
-  Quote,
   MapPin,
   Phone,
   Mail,
   MessageSquare,
 } from "lucide-react";
-
-const staticReviews = [
-  {
-    name: "Anil",
-    tour: "Dalhousie Dharamshala Amritsar",
-    category: "Family",
-    review:
-      "Wonderful experience with excellent arrangements. The tour was comfortable, well planned and our tour manager was very helpful throughout the journey.",
-    manager: "Tejas Dnyane",
-  },
-  {
-    name: "Nilesh",
-    tour: "Best of Kashmir",
-    category: "Family",
-    review:
-      "Tour manager is amazing. Everything was properly managed and we enjoyed every destination. Hotels, food and sightseeing arrangements were excellent.",
-    manager: "Jayesh Pawar",
-  },
-  {
-    name: "Sitaram",
-    tour: "Highlights of Ladakh",
-    category: "Family",
-    review:
-      "We had a wonderful experience during our conducted tour to Ladakh. All arrangements were very professional including transport and accommodation.",
-    manager: "Amol Patil",
-  },
-];
 
 const staticFaqs = [
   {
@@ -75,62 +47,7 @@ const staticFaqs = [
   },
 ];
 
-function ReviewCard({ review }) {
-  return (
-    <article className="relative flex min-h-[205px] flex-col rounded-xl bg-white p-4 text-[#222]">
-      <div className="flex items-center gap-2">
-        <div className="flex items-center gap-[2px] text-[#F5A623]">
-          <Star size={11} fill="currentColor" />
-          <span className="text-[10px] font-semibold text-[#222]">5</span>
-        </div>
-
-        <span className="rounded-[2px] border border-pink-400 px-1.5 py-[1px] text-[7px] text-pink-600">
-          {review.category}
-        </span>
-      </div>
-
-      <h3 className="mt-3 text-[12px] font-semibold">
-        {review.tour}
-      </h3>
-
-      <p className="mt-3 line-clamp-3 text-[10px] leading-[1.5] text-[#666]">
-        &quot;{review.review}&quot;
-      </p>
-
-      <button
-        type="button"
-        className="mt-1 self-start text-[10px] font-medium underline"
-      >
-        Read more
-      </button>
-
-      <div className="mt-auto flex items-end justify-between border-t border-[#eee] pt-3">
-        <div>
-          <strong className="block text-[11px]">
-            {review.name}
-          </strong>
-
-          <span className="text-[8px] text-[#888]">
-            Jul, 2026
-          </span>
-        </div>
-
-        <div className="text-right">
-          <span className="block text-[7px] text-[#999]">
-            Tour Manager
-          </span>
-
-          <strong className="text-[9px] underline">
-            {review.manager}
-          </strong>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-export default function IndiaTourBottom({ reviews, faqs }) {
-  const reviewList = reviews?.length ? reviews : staticReviews;
+export default function IndiaTourBottom({ google, faqs }) {
   const faqList = faqs?.length ? faqs : staticFaqs;
 
   const [openFaq, setOpenFaq] = useState(0);
@@ -141,52 +58,7 @@ export default function IndiaTourBottom({ reviews, faqs }) {
       {/* ==========================================
           REVIEWS
       ========================================== */}
-      <section
-        id="reviews"
-        className="relative overflow-hidden bg-[#0B3B63] py-12"
-      >
-        <div className="india-container relative">
-          {/* Decorative quotes */}
-          <Quote
-            size={100}
-            className="absolute -left-3 top-8 text-white/[0.08]"
-            fill="currentColor"
-          />
-
-          <Quote
-            size={100}
-            className="absolute -right-3 bottom-0 rotate-180 text-white/[0.08]"
-            fill="currentColor"
-          />
-
-          <div className="relative z-10 text-center text-white">
-            <h2 className="text-[19px] font-semibold">
-              Honor Tour & Travels tour reviews
-            </h2>
-
-            <p className="mt-1 text-[10px] text-white/80">
-              What are you waiting for? Chalo Bag Bharo Nikal Pado!
-            </p>
-          </div>
-
-          <CardRail className="relative z-10 mx-auto mt-7 flex max-w-[1180px] gap-4 overflow-x-auto pb-2 no-scrollbar snap-x snap-mandatory md:grid md:overflow-visible md:grid-cols-3">
-            {reviewList.map((review) => (
-              <div key={`${review.name}-${review.tour}`} className="min-w-[260px] max-w-[260px] flex-shrink-0 snap-start md:min-w-0 md:max-w-none">
-                <ReviewCard review={review} />
-              </div>
-            ))}
-          </CardRail>
-
-          <div className="relative z-10 mt-7 flex justify-center">
-            <button
-              type="button"
-              className="h-[36px] min-w-[170px] rounded-[3px] bg-[#0F4C81] px-6 text-[10px] font-semibold text-white transition hover:bg-[#0B3B63]"
-            >
-              Read 15K+ Reviews
-            </button>
-          </div>
-        </div>
-      </section>
+      <GoogleReviewsBand google={google} />
 
       {/* ==========================================
           FAQ

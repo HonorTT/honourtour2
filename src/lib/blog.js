@@ -7,7 +7,11 @@ import { db } from "./db.js";
    reach the site; a Draft stays in the admin.
 ========================================================= */
 
-const isPublished = (post) => (post.status || "Published") === "Published";
+// BLOG_PREVIEW_DRAFTS=1 (set only on a local preview server, never on Vercel)
+// shows Draft articles too, so the owner can check a new article before it
+// goes live.
+const PREVIEW = process.env.BLOG_PREVIEW_DRAFTS === "1";
+const isPublished = (post) => PREVIEW || (post.status || "Published") === "Published";
 
 /** "2026-12-11" or a Date -> a sortable time; undated articles sort last. */
 const timeOf = (post) => {

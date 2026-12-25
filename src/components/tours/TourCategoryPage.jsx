@@ -10,8 +10,6 @@ import {
   Columns3,
   ChevronUp,
   Phone,
-  Star,
-  Quote,
   MapPin,
   Mail,
   MessageSquare,
@@ -20,6 +18,7 @@ import {
 import TourListing from "./TourListing";
 import { toCardItem } from "./tourUtils";
 import FAQAccordion from "@/components/common/FAQAccordion";
+import GoogleReviewsBand, { GoogleRatingChip } from "@/components/common/GoogleReviewsBand";
 
 /* =========================================================
    GENERIC TOUR CATEGORY PAGE
@@ -65,7 +64,7 @@ function GradientPill({ name, count, index, href }) {
   );
 }
 
-export default function TourCategoryPage({ config }) {
+export default function TourCategoryPage({ config, google }) {
   const [showMoreIntro, setShowMoreIntro] = useState(false);
   const [showMoreSeo, setShowMoreSeo] = useState(false);
   // Three cards a row by default; the toggle drops to two bigger ones. The
@@ -114,21 +113,8 @@ export default function TourCategoryPage({ config }) {
               />
             </button>
 
-            {config.packages.length > 0 && (
-            <div className="india-rating">
-              <div className="india-stars">
-                {[1, 2, 3, 4, 5].map((item) => (
-                  <Star key={item} size={15} fill="currentColor" />
-                ))}
-              </div>
-
-              <strong>5</strong>
-
-              <span className="rating-divider" />
-
-              <a href="#reviews">{config.reviewsLabel}</a>
-            </div>
-            )}
+            {/* The real Google rating, in place of the old made-up star counts. */}
+            <GoogleRatingChip google={google} className="india-rating mt-3 text-[#0F172A]" />
           </div>
         </div>
       </section>
@@ -415,62 +401,7 @@ export default function TourCategoryPage({ config }) {
       {/* =================================================
           REVIEWS
       ================================================= */}
-      <section id="reviews" className="relative overflow-hidden bg-[#0B3B63] py-12">
-        <div className="india-container relative">
-          <Quote
-            size={100}
-            className="absolute -left-3 top-8 text-white/[0.08]"
-            fill="currentColor"
-          />
-
-          <Quote
-            size={100}
-            className="absolute -right-3 bottom-0 rotate-180 text-white/[0.08]"
-            fill="currentColor"
-          />
-
-          <div className="relative z-10 text-center text-white">
-            <h2 className="text-[20px] font-bold sm:text-[22px]">Honor Tour & Travels tour reviews</h2>
-
-            <p className="mt-1 text-[13px] text-white/80">
-              What are you waiting for? Chalo Bag Bharo Nikal Pado!
-            </p>
-          </div>
-
-          <div className="relative z-10 mx-auto mt-7 grid max-w-[1180px] gap-4 md:grid-cols-3">
-            {config.reviews.map((review) => (
-              <article
-                key={`${review.name}-${review.tour}`}
-                className="relative flex min-h-[205px] flex-col rounded-[14px] border border-[#E5E7EB]/20 bg-white p-4 text-[#222] shadow-[0_8px_24px_rgba(0,0,0,0.2)]"
-              >
-                <div className="flex items-center gap-2">
-                  <div className="flex items-center gap-0.5 text-[#F5A623]">
-                    <Star size={12} fill="currentColor" />
-                    <span className="text-[12px] font-semibold text-[#222]">5</span>
-                  </div>
-
-                  <span className="rounded-[4px] border border-[#17BEBB] bg-[#F7FAFC] px-1.5 py-0.5 text-[11px] font-semibold text-[#0F4C81]">
-                    {review.category}
-                  </span>
-                </div>
-
-                <h3 className="mt-3 text-[14px] font-semibold">{review.tour}</h3>
-
-                <p className="mt-3 line-clamp-3 text-[13px] leading-[1.5] text-[#666]">
-                  &quot;{review.review}&quot;
-                </p>
-
-                <div className="mt-auto flex items-end justify-between border-t border-[#eee] pt-3">
-                  <div>
-                    <strong className="block text-[13px]">{review.name}</strong>
-                    <span className="text-[12px] text-[#888]">Jul, 2026</span>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <GoogleReviewsBand google={google} />
 
       {/* =================================================
           FAQ

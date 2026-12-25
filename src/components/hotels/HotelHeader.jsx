@@ -8,12 +8,6 @@ export default function HotelHeader({ hotel }) {
           <Star className="h-3 w-3 fill-[#0F4C81] text-[#0F4C81]" />
           {hotel.starRating} Star Hotel
         </span>
-        <span className="flex items-center gap-1.5 text-[13px] text-[#475569]">
-          <span className="flex items-center gap-1 rounded-[6px] bg-[#0F4C81] px-1.5 py-0.5 text-[12px] font-bold text-white">
-            {hotel.rating.toFixed(1)}
-          </span>
-          <span className="font-medium">{hotel.reviewCount.toLocaleString("en-IN")} reviews</span>
-        </span>
       </div>
 
       <h1 className="mt-2.5 text-[26px] font-bold leading-tight text-[#0F172A] sm:text-[34px]">

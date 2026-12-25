@@ -1,0 +1,109 @@
+[
+ {
+  "link": "/package/jaipur-mandawa-tour-package",
+  "card_price": "30,000",
+  "card_days": "4",
+  "opens_status": 404,
+  "page_price": null,
+  "page_days": null,
+  "cities": [
+   "mumbai",
+   "hyderabad",
+   "delhi"
+  ]
+ },
+ {
+  "link": "/package/womens-special-kashmir",
+  "card_price": "51,000",
+  "card_days": "6",
+  "opens_status": 200,
+  "page_price": "14,350",
+  "page_days": "6",
+  "cities": [
+   "mumbai"
+  ]
+ },
+ {
+  "link": "/package/best-of-shimla",
+  "card_price": "35,000",
+  "card_days": "5",
+  "opens_status": 200,
+  "page_price": "14,520",
+  "page_days": "7",
+  "cities": [
+   "mumbai",
+   "pune",
+   "delhi"
+  ]
+ },
+ {
+  "link": "/package/best-of-kashmir-tour-package",
+  "card_price": "50,000",
+  "card_days": "6",
+  "opens_status": 200,
+  "page_price": "9,862",
+  "page_days": "6",
+  "cities": [
+   "mumbai",
+   "pune",
+   "ahmedabad",
+   "hyderabad",
+   "bangalore",
+   "delhi",
+   "indore"
+  ]
+ },
+ {
+  "link": "/package/highlights-of-rajasthan-tour-package",
+  "card_price": "35,000",
+  "card_days": "5",
+  "opens_status": 404,
+  "page_price": null,
+  "page_days": null,
+  "cities": [
+   "mumbai",
+   "pune",
+   "ahmedabad",
+   "indore"
+  ]
+ },
+ {
+  "link": "/package/highlights-of-kerala-tour-package",
+  "card_price": "35,000",
+  "card_days": "5",
+  "opens_status": 404,
+  "page_price": null,
+  "page_days": null,
+  "cities": [
+   "pune",
+   "ahmedabad",
+   "hyderabad",
+   "bangalore",
+   "kolkata",
+   "indore"
+  ]
+ },
+ {
+  "link": "/package/all-of-ladakh-tour-package",
+  "card_price": "87,000",
+  "card_days": "13",
+  "opens_status": 200,
+  "page_price": "18,990",
+  "page_days": "6",
+  "cities": [
+   "bangalore",
+   "delhi"
+  ]
+ },
+ {
+  "link": "/package/kashmir-highlights",
+  "card_price": "46,000",
+  "card_days": "5",
+  "opens_status": 200,
+  "page_price": "12,569",
+  "page_days": "5",
+  "cities": [
+   "kolkata"
+  ]
+ }
+]

@@ -3,6 +3,7 @@ import Footer from "@/components/layout/Footer";
 import TourCategoryPage from "@/components/tours/TourCategoryPage";
 import { getAllPackages } from "@/lib/packages";
 import JsonLd from "@/components/common/JsonLd";
+import { getGoogleReviews } from "@/lib/googleReviews";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -28,7 +29,6 @@ const config = {
     "Comfortable, well-planned group holidays designed for senior travellers, with a relaxed pace, thoughtful assistance and memorable destinations across India.",
   introExtra:
     "Every Seniors' Special departure is planned with gentler sightseeing schedules, comfortable transport and dedicated tour managers who understand the needs of senior travellers, making every journey enjoyable and stress-free.",
-  reviewsLabel: "2,187 Reviews",
   listing: {
     liveBadgeLabel: "4 Tours Ongoing in Seniors' Special right now!",
   },
@@ -87,29 +87,7 @@ const config = {
     "Packing essentials for senior travellers",
     "Stories from our Seniors' Special travellers",
   ],
-  reviews: [
-    {
-      name: "Ramesh",
-      tour: "Seniors' Special Rajasthan",
-      category: "Seniors' Special",
-      review:
-        "Very comfortable pace throughout the tour. The tour manager took excellent care of the entire group.",
-    },
-    {
-      name: "Lakshmi",
-      tour: "Seniors' Special Kerala",
-      category: "Seniors' Special",
-      review:
-        "A relaxed and beautifully planned holiday. Every stop had enough rest time, which we really appreciated.",
-    },
-    {
-      name: "Suresh",
-      tour: "Seniors' Special Delhi Agra",
-      category: "Seniors' Special",
-      review:
-        "Well organised short trip with comfortable transport and hotels. Highly recommended for senior travellers.",
-    },
-  ],
+  reviews: [] /* real Google reviews are shown instead (src/lib/googleReviews.js) */,
   faqHeading: "Seniors' Special Frequently Asked Questions",
   faqSubheading: "Answers to commonly asked questions about our Seniors' Special tours.",
   faqs: [
@@ -173,7 +151,7 @@ export default async function SeniorsSpecialPage() {
       <Navbar />
 
       <main>
-        <TourCategoryPage config={pageConfig} />
+        <TourCategoryPage config={pageConfig} google={await getGoogleReviews()} />
       </main>
 
       <Footer />

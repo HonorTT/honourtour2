@@ -25,7 +25,6 @@ export const rawDestinations = [
     breadcrumbTrail: ["World", "Europe Tour Packages"],
     packageCount: 127,
     liveTourCount: 8,
-    reviewsLabel: "4,120 Reviews",
     intro:
       "From snow-capped Alpine peaks to timeless piazzas and romantic riversides, Europe remains one of the most loved holiday destinations for Indian travellers.",
     introExtra:
@@ -119,7 +118,6 @@ export const rawDestinations = [
     breadcrumbTrail: ["World", "South East Asia Tour Packages"],
     packageCount: 59,
     liveTourCount: 4,
-    reviewsLabel: "2,845 Reviews",
     intro:
       "South East Asia brings together golden temples, tropical islands and vibrant cityscapes, making it one of the most popular international holiday regions for Indian travellers.",
     introExtra:
@@ -195,7 +193,6 @@ export const rawDestinations = [
     breadcrumbTrail: ["World", "Australia New Zealand Tour Packages"],
     packageCount: 22,
     liveTourCount: 2,
-    reviewsLabel: "1,340 Reviews",
     intro:
       "Australia and New Zealand offer some of the world's most dramatic natural landscapes, from the Sydney Harbour skyline to the fjords of Milford Sound.",
     introExtra:
@@ -270,7 +267,6 @@ export const rawDestinations = [
     breadcrumbTrail: ["World", "America Tour Packages"],
     packageCount: 40,
     liveTourCount: 3,
-    reviewsLabel: "1,876 Reviews",
     intro:
       "From the skyscrapers of New York to the natural wonders of the Canadian Rockies, America offers an incredible range of experiences across the USA and Canada.",
     introExtra:
@@ -345,7 +341,6 @@ export const rawDestinations = [
     breadcrumbTrail: ["World", "Africa Tour Packages"],
     packageCount: 12,
     liveTourCount: 1,
-    reviewsLabel: "612 Reviews",
     intro:
       "Africa is home to some of the world's most extraordinary wildlife, landscapes and ancient civilizations, from the savannahs of Kenya to the pyramids of Egypt.",
     introExtra:
@@ -420,7 +415,6 @@ export const rawDestinations = [
     breadcrumbTrail: ["World", "Japan China Korea Tour Packages"],
     packageCount: 27,
     liveTourCount: 2,
-    reviewsLabel: "1,285 Reviews",
     intro:
       "Japan, China and South Korea combine ancient heritage with modern innovation, offering travellers a fascinating mix of temples, technology and culture.",
     introExtra:
@@ -496,7 +490,6 @@ export const rawDestinations = [
     breadcrumbTrail: ["India", "Rajasthan Tour Packages"],
     packageCount: 36,
     liveTourCount: 3,
-    reviewsLabel: "2,410 Reviews",
     intro:
       "Rajasthan's majestic forts, royal palaces and golden deserts make it one of India's most iconic and colourful holiday destinations.",
     introExtra:
@@ -571,7 +564,6 @@ export const rawDestinations = [
     breadcrumbTrail: ["India", "Kerala Tour Packages"],
     packageCount: 20,
     liveTourCount: 2,
-    reviewsLabel: "1,760 Reviews",
     intro:
       "Kerala's backwaters, tea gardens and beaches make it one of India's most relaxing and picturesque holiday destinations.",
     introExtra:
@@ -646,7 +638,6 @@ export const rawDestinations = [
     breadcrumbTrail: ["India", "Andaman Tour Packages"],
     packageCount: 9,
     liveTourCount: 1,
-    reviewsLabel: "845 Reviews",
     intro:
       "The Andaman Islands offer some of India's most pristine beaches, crystal-clear waters and vibrant coral reefs, perfect for a relaxing island getaway.",
     introExtra:
@@ -721,7 +712,6 @@ export const rawDestinations = [
     breadcrumbTrail: ["India", "Kashmir Tour Packages"],
     packageCount: 16,
     liveTourCount: 2,
-    reviewsLabel: "1,520 Reviews",
     intro:
       "Known as paradise on earth, Kashmir offers snow-capped mountains, alpine meadows and serene lakes that make it one of India's most breathtaking destinations.",
     introExtra:
@@ -801,9 +791,10 @@ function toSlug(name) {
 function buildDestinationConfig(raw, catalogue = packages, drafts = null) {
   // A stored list is treated as a deliberate pin; otherwise the tours are
   // matched live, so catalogue edits flow through to every destination page.
-  const pinned = (raw.packageSlugs || [])
-    .map((slug) => catalogue.find((item) => item.slug === slug))
-    .filter(Boolean);
+  // catalogue.resolve (from getPackageCatalogue) follows renamed packages; a
+  // deleted one resolves to nothing and its card is left out.
+  const find = catalogue.resolve ?? ((slug) => catalogue.find((item) => item.slug === slug));
+  const pinned = [...new Map((raw.packageSlugs || []).map(find).filter(Boolean).map((pkg) => [pkg.slug, pkg])).values()];
 
   const resolvedPackages = pinned.length
     ? pinned
@@ -829,7 +820,6 @@ function buildDestinationConfig(raw, catalogue = packages, drafts = null) {
     heading: raw.heading,
     intro: raw.intro,
     introExtra: raw.introExtra,
-    reviewsLabel: raw.reviewsLabel,
     listing: {
       // The count line and the tab row were dropped; the cards speak for
       // themselves. Only the live badge is left.
@@ -877,26 +867,7 @@ function buildDestinationConfig(raw, catalogue = packages, drafts = null) {
       `Packing tips for ${raw.name}`,
       `Stories from our ${raw.name} travellers`,
     ],
-    reviews: [
-      {
-        name: "Anita",
-        tour: raw.heading,
-        category: "Group Tour",
-        review: `A wonderful and well-managed ${raw.name} holiday. Everything from hotels to sightseeing was planned perfectly.`,
-      },
-      {
-        name: "Rakesh",
-        tour: raw.heading,
-        category: "Family",
-        review: `Our tour manager took great care of the group throughout the ${raw.name} itinerary. Highly recommended.`,
-      },
-      {
-        name: "Sneha",
-        tour: raw.heading,
-        category: "Group Tour",
-        review: `Excellent experience with great hotels, sightseeing and transportation across ${raw.name}.`,
-      },
-    ],
+    reviews: [] /* real Google reviews are shown instead (src/lib/googleReviews.js) */,
     faqHeading: raw.faqHeading,
     faqSubheading: raw.faqSubheading,
     faqs: raw.faqs,
@@ -1102,7 +1073,6 @@ function synthesizeDestination(parent, slug, catalogue = packages) {
     breadcrumbTrail: [parentLabel, `${name} Tour Packages`],
     packageCount: packageSlugs.length,
     liveTourCount: Math.max(1, Math.min(3, packageSlugs.length)),
-    reviewsLabel: `${120 + packageSlugs.length * 35} Reviews`,
     intro: `${name} is a wonderful destination for travellers seeking a well-planned holiday, and our tour packages are designed to make the experience comfortable and memorable.`,
     introExtra: `Whether you are travelling with family, as a couple or in a group, our ${name} itineraries combine comfortable stays, guided sightseeing and experienced tour managers throughout your trip.`,
     tabs: [`All ${name} (${packageSlugs.length})`],
@@ -1147,7 +1117,7 @@ function synthesizeDestination(parent, slug, catalogue = packages) {
     ],
   };
 
-  return { raw, config: buildDestinationConfig(raw) };
+  return { raw, config: buildDestinationConfig(raw, catalogue) };
 }
 
 /**

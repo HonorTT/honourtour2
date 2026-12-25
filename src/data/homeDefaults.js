@@ -47,7 +47,7 @@ export const HOME_DEFAULTS = {
 
   // Live tours band
   liveBadge: "Live right now",
-  liveHeading: "27+ tours are on the road with Honor Tour & Travels",
+  liveHeading: "Tours on the road with Honor Tour & Travels",
   liveText: "Guests everywhere are travelling with ease and care — step into your journey.",
   liveButton: "Upcoming Departures",
   liveButtonNote: "in the next 15 days",
@@ -56,9 +56,9 @@ export const HOME_DEFAULTS = {
   promoBadge: "Legacy of Excellence",
   promoHeading: "Paradise on Earth. Planned to the detail.",
   promoHighlights: "Paradise, Planned",
-  promoSubtitle: "All-inclusive Kashmir tours, run by our own team in the valley",
+  promoSubtitle: "Kashmir tours with hotels, transfers and sightseeing, run by our own team in the valley",
   promoImage: "/uploads/destinations/arif-khan-4hr8MStXT7s-unsplash.jpg",
-  promoImageBadge: "Trusted by 50,000+ Travelers",
+  promoImageBadge: "Rated 4.8 on Google",
   promoCardTitle: "Book Your Dream Tour",
   promoCardText: "365 days, 24*7 from your city!",
   promoCardButton: "Book Online",
@@ -67,7 +67,7 @@ export const HOME_DEFAULTS = {
   welcomeTitle: "Honor Tour & Travels is Here!",
   welcomeSubtitle: "PAISA VASOOL Tours",
   welcomeBadge: "Now welcoming you at",
-  welcomeTagline: "Chalo, Bag Bharo, Nikal Pado!",
+  welcomeTagline: "Pahaad Bula Rahe Hain!",
   welcomeFooter: "India • Group Tours • Customized Holidays",
 
   // Most loved
@@ -103,7 +103,7 @@ export const HOME_DEFAULTS = {
   citiesHeading: "Kashmir Tours, Starting From Your City",
   citiesHighlight: "Your City",
   citiesSubtitle:
-    "Flights, stays, sightseeing and meals in one price — our Kashmir departures leave from these cities, along with the rest of our India tours. Pick yours below.",
+    "Stays, transfers and sightseeing in one price — our Kashmir departures leave from these cities, along with the rest of our India tours. Pick yours below.",
   jlTitle: "Your City Not Listed? Choose our",
   jlTitleHighlight: "Joining & Leaving Option",
   jlText: "Book your own flights, we take care of the rest.",
@@ -113,14 +113,14 @@ export const HOME_DEFAULTS = {
   jlLink: "What's included in J/L option? View Inclusions →",
 
   // Inclusions
-  inclusionsBadge: "All inclusive",
-  inclusionsHeading: "Everything is included, Chalo Bag Bharo Nikal Pado!",
-  inclusionsSubtitle: "One price covers the whole trip — no surprise add-ons once you have booked.",
+  inclusionsBadge: "Clear inclusions",
+  inclusionsHeading: "What is included in your trip",
+  inclusionsSubtitle: "Your quote lists what is included and what is not, so there are no surprises later.",
 
   // SEO text block
   seoHeading: "Kashmir tour packages with Honor Tour & Travels",
   seoText: [
-    "Kashmir is what we do best. Our Kashmir tour packages cover Srinagar and its houseboats on Dal Lake, the meadows of Gulmarg, the pine valleys of Pahalgam and the glacier road to Sonmarg — with shikara rides, gondola tickets and local sightseeing already built into the price. Whether you want a short five-day Kashmir trip, a seven-day family itinerary or a longer Jammu Kashmir tour that starts at Katra, every departure is run by our own team on the ground.",
+    "Kashmir is what we do best. Our Kashmir tour packages cover Srinagar and its houseboats on Dal Lake, the meadows of Gulmarg, the pine valleys of Pahalgam and the glacier road to Sonmarg — with a shikara ride and local sightseeing built into the price. Whether you want a short five-day Kashmir trip, a seven-day family itinerary or a longer Jammu Kashmir tour that starts at Katra, every departure is run by our own team on the ground.",
     "Beyond the valley we also run Leh Ladakh tours over Nubra Valley, Pangong Lake and Kargil, plus Kashmir departures made for specific groups — women's special tours with women tour managers, and seniors' special tours at an easier pace with fewer transfers. Honeymoon couples, families with young children and large group bookings are all handled as customised Kashmir itineraries.",
     "We continue to run selected India holidays — Himachal, Kerala and Rajasthan — for travellers who book with us year after year. But Kashmir remains our home ground, and it is where our pricing, our transport and our local contacts are strongest.",
   ].join("\n\n"),

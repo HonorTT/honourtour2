@@ -1,0 +1,29 @@
+{
+  "@context": "https://schema.org",
+  "@type": "TravelAgency",
+  "@id": "https://www.honortourandtravels.com/#organization",
+  "name": "Honor Tour & Travels",
+  "alternateName": "Honor Tour and Travels",
+  "url": "https://www.honortourandtravels.com/",
+  "logo": "https://www.honortourandtravels.com/uploads/brand/logo.png",
+  "image": "https://www.honortourandtravels.com/uploads/brand/logo.png",
+  "telephone": "+91 96823 00904",
+  "email": "honortourandtravels@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Near Fire Station, Ganderpora, Sakidafar, Safakadal",
+    "addressLocality": "Srinagar",
+    "addressRegion": "Jammu and Kashmir",
+    "postalCode": "190002",
+    "addressCountry": "IN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 34.0953958,
+    "longitude": 74.7875981
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "India"
+  }
+}
