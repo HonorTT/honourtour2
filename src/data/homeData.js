@@ -70,8 +70,8 @@ export const homeData = {
         icon: "Bed",
       },
       {
-        title: "All meals",
-        description: "Enjoy thoughtfully planned breakfast, lunch and dinner during your tour.",
+        title: "Breakfast & dinner",
+        description: "Daily breakfast and dinner are included at your hotel. Lunch is not included.",
         icon: "Utensils",
       },
       {

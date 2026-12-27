@@ -392,7 +392,7 @@ export default async function PackageDetailPage({ params }) {
               <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-6">
                 <FeatureItem icon={Clock3} label="Duration" value={`${tour.days}D / ${tour.nights}N`} />
                 <FeatureItem icon={MapPin} label="Cities" value={`${tour.cities} Cities`} />
-                <FeatureItem icon={Utensils} label="Meals" value="Included" />
+                <FeatureItem icon={Utensils} label="Meals" value="Breakfast & dinner" />
                 <FeatureItem icon={Hotel} label="Stay" value="Handpicked Hotels" />
                 <FeatureItem icon={Bus} label="Transport" value="All Transfers" />
                 <FeatureItem icon={ShieldCheck} label="Tour Type" value={tour.tourType} />

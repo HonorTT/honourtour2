@@ -11,6 +11,9 @@ export const CONTACT = {
   /** For tel: links — digits and a leading + only. */
   phoneHref: "tel:+919682300904",
 
+  /** WhatsApp runs on the main number (confirmed by the owner, Dec 2026). */
+  whatsappHref: "https://wa.me/919682300904",
+
   email: "honortourandtravels@gmail.com",
   emailHref: "mailto:honortourandtravels@gmail.com",
 

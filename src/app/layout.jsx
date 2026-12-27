@@ -1,6 +1,7 @@
 import { Geist } from "next/font/google";
 import "./globals.css";
 import EnquiryModal from "@/components/common/EnquiryModal";
+import WhatsAppButton from "@/components/common/WhatsAppButton";
 import { GoogleTagManagerNoScript, GoogleTagManagerScript } from "@/components/common/GoogleTagManager";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, DEFAULT_KEYWORDS } from "@/lib/seo";
 
@@ -53,6 +54,7 @@ export default function RootLayout({ children }) {
         <GoogleTagManagerScript />
         {children}
         <EnquiryModal />
+        <WhatsAppButton />
       </body>
     </html>
   );
