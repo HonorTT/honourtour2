@@ -22,7 +22,7 @@ import { db } from "./db.js";
 
 export async function getPackageLinker() {
   const [packages, redirects] = await Promise.all([
-    db.package.findMany({ select: { slug: true, status: true, title: true, days: true, nights: true, price: true } }),
+    db.package.findMany({ select: { slug: true, status: true, title: true, days: true, nights: true, price: true, cities: true, tourType: true, category: true } }),
     db.slugRedirect.findMany({ where: { model: "package" } }),
   ]);
 

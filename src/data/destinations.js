@@ -820,6 +820,8 @@ function buildDestinationConfig(raw, catalogue = packages, drafts = null) {
     heading: raw.heading,
     intro: raw.intro,
     introExtra: raw.introExtra,
+    // Optional written section (markdown, may hold {{price:slug}} tokens).
+    guide: raw.guide || "",
     listing: {
       // The count line and the tab row were dropped; the cards speak for
       // themselves. Only the live badge is left.

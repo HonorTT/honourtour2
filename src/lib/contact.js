@@ -13,6 +13,16 @@ export const CONTACT = {
 
   email: "honortourandtravels@gmail.com",
   emailHref: "mailto:honortourandtravels@gmail.com",
+
+  /** Office address, as on the Google Business Profile. */
+  address: {
+    street: "Near Fire Station, Ganderpora, Sakidafar, Safakadal",
+    city: "Srinagar",
+    region: "Jammu and Kashmir",
+    postalCode: "190002",
+    country: "IN",
+  },
+  geo: { latitude: 34.0953958, longitude: 74.7875981 },
 };
 
 /** Credit line in the footer. */

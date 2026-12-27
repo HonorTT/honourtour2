@@ -217,6 +217,15 @@ export function organizationSchema() {
     image: `${SITE_URL}/og-default.jpg`,
     telephone: CONTACT.phone,
     email: CONTACT.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: CONTACT.address.street,
+      addressLocality: CONTACT.address.city,
+      addressRegion: CONTACT.address.region,
+      postalCode: CONTACT.address.postalCode,
+      addressCountry: CONTACT.address.country,
+    },
+    geo: { "@type": "GeoCoordinates", ...CONTACT.geo },
     areaServed: { "@type": "Country", name: "India" },
   };
 }

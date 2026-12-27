@@ -25,7 +25,7 @@ import Link from "@/components/common/SiteLink";
 const inr = (n) => Number(n).toLocaleString("en-IN");
 
 /** Replaces {{price:slug}}-style tokens with the live package values. */
-function fillPackageTokens(text, packages) {
+export function fillPackageTokens(text, packages) {
   return text.replace(/\{\{(price|days|nights):([a-z0-9-]+)(?::([x+])(\d+))?\}\}/g, (_, field, slug, op, amount) => {
     const pkg = packages?.[slug];
     const value = Number(pkg?.[field]);
@@ -40,7 +40,7 @@ const isTableRow = (line) => /^\s*\|.*\|\s*$/.test(line);
 const cells = (line) => line.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim());
 
 /** Only site paths and web links become links. */
-const safeHref = (href) => (/^(https?:\/\/|\/)/.test(href) ? href : null);
+const safeHref = (href) => (/^(https?:\/\/|\/|tel:\+?[0-9]+$|mailto:)/.test(href) ? href : null);
 
 function Inline({ text }) {
   const parts = [];

@@ -316,8 +316,6 @@ export default async function PackageDetailPage({ params }) {
                   </p>
 
                   <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#334155]">
-                    <span className="font-semibold text-[#0F4C81]">All Inclusive</span>
-                    <span className="text-[#CBD5E1]">|</span>
                     <span>{tour.days} Days</span>
                     <span className="text-[#CBD5E1]">•</span>
                     <span>{tour.nights} Nights</span>

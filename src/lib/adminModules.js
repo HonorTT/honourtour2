@@ -428,9 +428,9 @@ export const adminModules = {
       { name: "metaDescription", label: "Meta description", type: "textarea", required: true },
       { name: "breadcrumbTrail", label: "Breadcrumb trail", type: "string-list", required: true },
       { name: "liveTourCount", label: "Live tour count", type: "number" },
-      { name: "reviewsLabel", label: "Reviews label", type: "text" },
       { name: "intro", label: "Intro", type: "textarea", required: true },
       { name: "introExtra", label: "Intro (extra)", type: "textarea" },
+      { name: "guide", label: "Page guide (shown under the packages; ## heading, - list, | table |, [link](/path), {{price:package-slug}})", type: "textarea" },
       { name: "countries", label: "Countries", type: "string-list" },
       { name: "cities", label: "Cities", type: "string-list" },
       {
@@ -494,7 +494,6 @@ export const adminModules = {
       { name: "name", label: "City name", type: "text", required: true },
       { name: "departures", label: "Departures", type: "number", required: true },
       { name: "startingPrice", label: "Starting price (INR)", type: "number", required: true },
-      { name: "reviewsLabel", label: "Reviews label", type: "text" },
       { name: "intro", label: "Intro", type: "textarea", required: true },
       { name: "introExtra", label: "Intro (extra)", type: "textarea" },
       {

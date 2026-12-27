@@ -18,6 +18,7 @@ import {
 import TourListing from "./TourListing";
 import { toCardItem } from "./tourUtils";
 import FAQAccordion from "@/components/common/FAQAccordion";
+import BlogBody from "@/components/blog/BlogBody";
 import GoogleReviewsBand, { GoogleRatingChip } from "@/components/common/GoogleReviewsBand";
 
 /* =========================================================
@@ -96,10 +97,11 @@ export default function TourCategoryPage({ config, google }) {
 
             <p>{config.intro}</p>
 
-            {showMoreIntro && config.introExtra && (
+            {config.introExtra && showMoreIntro && (
               <p className="india-extra-text">{config.introExtra}</p>
             )}
 
+            {config.introExtra && (
             <button
               type="button"
               className="india-read-more"
@@ -112,6 +114,7 @@ export default function TourCategoryPage({ config, google }) {
                 className={showMoreIntro ? "rotate-chevron" : ""}
               />
             </button>
+            )}
 
             {/* The real Google rating, in place of the old made-up star counts. */}
             <GoogleRatingChip google={google} className="india-rating mt-3 text-[#0F172A]" />
@@ -283,10 +286,6 @@ export default function TourCategoryPage({ config, google }) {
                       {pkg.title}
                     </h3>
 
-                    <span className="mt-1 inline-block text-[12px] font-semibold underline">
-                      ∞ All Inclusive
-                    </span>
-
                     <div className="mt-3 flex gap-2 text-[12px] text-[#475569]">
                       <span>{item.days}</span>
                       <span>•</span>
@@ -397,6 +396,20 @@ export default function TourCategoryPage({ config, google }) {
           </div>
         </div>
       </section>
+      )}
+
+      {/* =================================================
+          GUIDE: a written page section from the admin (tables,
+          lists, links); package prices are filled in on the server.
+      ================================================= */}
+      {config.guide && (
+        <section className="bg-white py-12">
+          <div className="india-container">
+            <div className="mx-auto max-w-[860px]">
+              <BlogBody text={config.guide} />
+            </div>
+          </div>
+        </section>
       )}
 
       {/* =================================================

@@ -12,6 +12,7 @@ import { getDestinationParamsFromDb, getDestinationRecords } from "@/lib/destina
 import { getAllPackages } from "@/lib/packages";
 import JsonLd from "@/components/common/JsonLd";
 import { getPackageCatalogue } from "@/lib/packageLinks";
+import { fillPackageTokens } from "@/components/blog/BlogBody";
 import { getGoogleReviews } from "@/lib/googleReviews";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 
@@ -87,6 +88,12 @@ export default async function IndiaDestinationPage({ params }) {
 
   if (!result) {
     notFound();
+  }
+
+  // Live package prices and days in the written guide, filled in here so the
+  // browser is not sent the whole package list.
+  if (result.config.guide) {
+    result.config.guide = fillPackageTokens(result.config.guide, Object.fromEntries(all.map((pkg) => [pkg.slug, pkg])));
   }
 
   return (

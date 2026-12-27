@@ -67,63 +67,6 @@ const staticSeasonData = {
   ],
 };
 
-const staticInterestTours = [
-  {
-    title: "Women's Special Delhi Agra",
-    slug: "womens-special-delhi-agra",
-    tag: "Women's Special",
-    days: "5 Days",
-    cities: "5 Cities",
-    price: "₹34,000",
-    emi: "₹3,311",
-  },
-  {
-    title: "Honeymoon Special Kashmir",
-    slug: "kashmir-tour-packages",
-    isDestinationLink: true,
-    tag: "Honeymoon Special",
-    days: "6 Days",
-    cities: "5 Cities",
-    price: "₹51,000",
-    emi: "₹4,963",
-  },
-];
-
-const staticDurationPackages = [
-  {
-    title: "Women's Special Delhi Agra",
-    slug: "womens-special-delhi-agra",
-    category: "Women's Special",
-    days: 4,
-    cities: 3,
-    price: "34,000",
-  },
-  {
-    title: "Best of Shimla",
-    slug: "best-of-shimla",
-    category: "Short Trips",
-    days: 5,
-    cities: 4,
-    price: "35,000",
-  },
-  {
-    title: "Jaipur Mandawa",
-    slug: "jaipur-mandawa-tour-package",
-    category: "Family",
-    days: 4,
-    cities: 3,
-    price: "30,000",
-  },
-  {
-    title: "Jaipur Udaipur",
-    slug: "jaipur-udaipur-tour-package",
-    category: "Family",
-    days: 5,
-    cities: 2,
-    price: "35,000",
-  },
-];
-
 const staticBlogs = [
   {
     title: "Best places to visit in India",
@@ -218,9 +161,11 @@ function SmallTourCard({ item }) {
       <div className="h-[150px] rounded-xl bg-gradient-to-br from-sky-200 via-orange-200 to-slate-500" />
 
       <div className="mt-2">
-        <span className="inline-block border border-[#17BEBB] bg-[#F7FAFC] px-1 py-[1px] text-[7px] font-semibold text-[#0F4C81]">
-          GROUP TOUR
-        </span>
+        {item.tourType && (
+          <span className="inline-block border border-[#17BEBB] bg-[#F7FAFC] px-1 py-[1px] text-[7px] font-semibold uppercase text-[#0F4C81]">
+            {item.tourType}
+          </span>
+        )}
 
         <span className="ml-1 inline-block border border-pink-400 bg-pink-50 px-1 py-[1px] text-[7px] text-pink-600">
           {item.tag}
@@ -230,25 +175,29 @@ function SmallTourCard({ item }) {
           {item.title}
         </h3>
 
-        <span className="mt-1 block text-[9px] underline">
-          ∞ All Inclusive
-        </span>
-
+        {item.days && (
         <div className="mt-3 flex gap-2 text-[8px]">
           <span>{item.days}</span>
           <span>•</span>
           <span className="underline">{item.cities}</span>
         </div>
+        )}
 
         <div className="mt-3 grid grid-cols-[1fr_72px] items-end gap-2 border-t pt-2">
           <div>
-            <p className="text-[7px] text-[#777]">
-              Starting price
-            </p>
+            {item.price ? (
+              <>
+                <p className="text-[7px] text-[#777]">
+                  Starting price
+                </p>
 
-            <strong className="text-[13px]">
-              {item.price}
-            </strong>
+                <strong className="text-[13px]">
+                  {item.price}
+                </strong>
+              </>
+            ) : (
+              <p className="text-[9px] font-semibold text-[#0F4C81]">See all packages</p>
+            )}
           </div>
 
           <span className="flex h-[28px] items-center justify-center rounded-[2px] bg-[#FF7A1A] text-[8px] font-semibold text-white transition-colors group-hover:bg-[#E56A0F]">
@@ -267,8 +216,8 @@ function SmallTourCard({ item }) {
 export default function IndiaTourExplore({ cityTiles, seasonTiles, interests, durations, blogs }) {
   const cityData = Object.keys(cityTiles ?? {}).length ? cityTiles : staticCityData;
   const seasonData = Object.keys(seasonTiles ?? {}).length ? seasonTiles : staticSeasonData;
-  const interestTours = interests?.length ? interests : staticInterestTours;
-  const durationPackages = durations?.length ? durations : staticDurationPackages;
+  const interestTours = interests ?? []; // only real packages
+  const durationPackages = durations ?? []; // only real packages
   const blogList = blogs?.length ? blogs : staticBlogs;
 
   const [cityTab, setCityTab] = useState("city");
@@ -494,9 +443,11 @@ export default function IndiaTourExplore({ cityTiles, seasonTiles, interests, du
 
                   <div className="p-3">
                     <div className="flex flex-wrap gap-1">
-                      <span className="border border-[#17BEBB] bg-[#F7FAFC] px-1.5 py-0.5 text-[8px] font-semibold text-[#0F4C81]">
-                        GROUP TOUR
-                      </span>
+                      {item.tourType && (
+                        <span className="border border-[#17BEBB] bg-[#F7FAFC] px-1.5 py-0.5 text-[8px] font-semibold uppercase text-[#0F4C81]">
+                          {item.tourType}
+                        </span>
+                      )}
 
                       <span className="border border-pink-400 bg-pink-50 px-1.5 py-0.5 text-[8px] font-semibold text-pink-600">
                         {item.category}
@@ -506,10 +457,6 @@ export default function IndiaTourExplore({ cityTiles, seasonTiles, interests, du
                     <h3 className="mt-2 text-[14px] font-semibold text-[#1e1e1e] transition-colors group-hover:text-[#0F4C81]">
                       {item.title}
                     </h3>
-
-                    <p className="mt-1 text-[10px] font-semibold underline">
-                      ∞ All Inclusive
-                    </p>
 
                     <div className="mt-2 flex items-center gap-2 text-[10px] text-[#333]">
                       <span>{item.days} Days</span>

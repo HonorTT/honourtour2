@@ -73,7 +73,6 @@ export default function TourPackageCard({ item }) {
           <h3 className="text-[15px] font-bold leading-snug text-[#0F172A] transition-colors group-hover:text-[#0F4C81] sm:text-[16.5px]">
             {item.title}
           </h3>
-          <p className="mt-0.5 text-[12px] font-semibold text-[#0F4C81]">∞ All Inclusive</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[#475569]">

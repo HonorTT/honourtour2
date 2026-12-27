@@ -24,6 +24,16 @@ const COLUMNS = [
     ],
   },
   {
+    heading: "Kashmir Guides",
+    links: [
+      { label: "Kashmir Tour Packages", href: "/india/kashmir-tour-packages-srinagar-gulmarg-pahalgam-sonamarg" },
+      { label: "Kashmir Trip Cost", href: "/blog/kashmir-trip-cost" },
+      { label: "Best Time to Visit Kashmir", href: "/blog/best-time-to-visit-kashmir" },
+      { label: "Gulmarg Gondola Guide", href: "/blog/gulmarg-gondola-guide" },
+      { label: "Kashmir Tulip Garden", href: "/blog/kashmir-tulip-garden" },
+    ],
+  },
+  {
     heading: "Book",
     links: [
       { label: "Flights", href: "/flights" },
@@ -35,6 +45,7 @@ const COLUMNS = [
   {
     heading: "Company",
     links: [
+      { label: "About Us", href: "/about" },
       { label: "Contact Us", href: "/contact" },
       { label: "Women's Special", href: "/womens-special" },
       { label: "Seniors' Special", href: "/seniors-special" },
@@ -92,7 +103,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
             {COLUMNS.map((column) => (
               <div key={column.heading}>
                 <h4 className="text-[12px] font-bold uppercase tracking-[0.16em] text-white">

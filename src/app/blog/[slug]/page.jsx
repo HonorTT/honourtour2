@@ -1,4 +1,5 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { resolveSlug } from "@/lib/slugHistory";
 import Image from "@/components/common/SiteImage";
 import Link from "@/components/common/SiteLink";
 import { CalendarDays, Clock3, UserRound } from "lucide-react";
@@ -39,7 +40,12 @@ export async function generateMetadata({ params }) {
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
   const post = await getPublishedPost(slug);
-  if (!post) notFound();
+  if (!post) {
+    // A renamed article: send old links (Google, WhatsApp) to its new address.
+    const renamed = await resolveSlug("blogPost", slug);
+    if (renamed && (await getPublishedPost(renamed))) permanentRedirect(`/blog/${renamed}`);
+    notFound();
+  }
 
   const cover = post.coverImage || getDestinationImage(post.title);
   const date = formatPostDate(post);
