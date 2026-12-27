@@ -319,8 +319,10 @@ export default function TourListing({ packages, badgeTag, filters = {}, wideCard
           </div>
         )}
 
-        {visiblePackages.map((pkg) => (
-          <TourPackageCard key={pkg.slug} item={toCardItem(pkg, badgeTag)} />
+        {visiblePackages.map((pkg, index) => (
+          // The first card's photo is usually the largest thing on a phone
+          // screen, so it loads at once instead of waiting to be scrolled to.
+          <TourPackageCard key={pkg.slug} item={toCardItem(pkg, badgeTag)} priority={index === 0} />
         ))}
       </div>
 

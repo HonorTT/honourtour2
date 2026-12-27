@@ -420,6 +420,7 @@ export default function TourCategoryPage({ config, google }) {
       {/* =================================================
           FAQ
       ================================================= */}
+      {config.faqs?.length > 0 && (
       <section className="bg-[#f7f7f7] py-12">
         <div className="india-container">
           <div className="text-center">
@@ -435,10 +436,12 @@ export default function TourCategoryPage({ config, google }) {
           </div>
         </div>
       </section>
+      )}
 
       {/* =================================================
           SEO CONTENT
       ================================================= */}
+      {config.seo.paragraphs?.length > 0 && (
       <section className="bg-white py-10">
         <div className="india-container">
           <div className="mx-auto max-w-[1040px]">
@@ -479,6 +482,7 @@ export default function TourCategoryPage({ config, google }) {
           </div>
         </div>
       </section>
+      )}
 
       {/* =================================================
           CONTACT STRIP

@@ -28,8 +28,17 @@ function link(parent, name, override) {
   return { name, href: `/${parent}/${slug}` };
 }
 
-// A city has no page of its own: its link opens the state's page with that
-// city already picked in the filter (TourListing reads ?city=).
+// Cities that have a page of their own. Every other city has none: its link
+// opens the state's page with that city already picked in the filter
+// (TourListing reads ?city=), and its old address redirects there.
+export const CITY_OWN_PAGES = {
+  // Ranked for "srinagar package" (Ubersuggest, 27 Dec 2026), so it keeps its address.
+  Srinagar: "srinagar-tour-packages",
+};
+
+const cityHref = (stateHref, name) =>
+  CITY_OWN_PAGES[name] ? `/india/${CITY_OWN_PAGES[name]}` : `${stateHref}?city=${encodeURIComponent(name)}`;
+
 function column(parent, heading, children = [], overrides = {}) {
   const headingLink = link(parent, heading, overrides[heading]);
 
@@ -37,7 +46,7 @@ function column(parent, heading, children = [], overrides = {}) {
     heading: headingLink,
     items: children.map((name) => ({
       name,
-      href: `${headingLink.href}?city=${encodeURIComponent(name)}`,
+      href: parent === "india" ? cityHref(headingLink.href, name) : `${headingLink.href}?city=${encodeURIComponent(name)}`,
     })),
   };
 }
@@ -295,7 +304,7 @@ export function withRecordSlugs(nav, records = []) {
         const href = `/india/${slug}`;
         return {
           heading: { ...col.heading, href },
-          items: col.items.map((item) => ({ ...item, href: `${href}?city=${encodeURIComponent(item.name)}` })),
+          items: col.items.map((item) => ({ ...item, href: cityHref(href, item.name) })),
         };
       }),
     })),
@@ -333,7 +342,9 @@ export function getCityNamesUnder(navigationParent, name) {
 /** Old "/india/jaipur-tour-packages" slug -> where that city lives now. */
 const cityPageTargets = new Map(
   allColumnsWithRegion(indiaNavigation).flatMap(({ col }) =>
-    col.items.map((item) => [`${toSlug(item.name)}-tour-packages`, item.href]),
+    col.items
+      .filter((item) => !CITY_OWN_PAGES[item.name])
+      .map((item) => [`${toSlug(item.name)}-tour-packages`, item.href]),
   ),
 );
 

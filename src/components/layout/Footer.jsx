@@ -31,6 +31,11 @@ const COLUMNS = [
       { label: "Best Time to Visit Kashmir", href: "/blog/best-time-to-visit-kashmir" },
       { label: "Gulmarg Gondola Guide", href: "/blog/gulmarg-gondola-guide" },
       { label: "Kashmir Tulip Garden", href: "/blog/kashmir-tulip-garden" },
+      { label: "Kashmir Itinerary", href: "/blog/kashmir-itinerary" },
+      { label: "How to Reach Kashmir", href: "/blog/how-to-reach-kashmir" },
+      { label: "Kashmir in January & February", href: "/blog/kashmir-in-january-and-february" },
+      { label: "Dal Lake Houseboat Guide", href: "/blog/dal-lake-houseboat-guide" },
+      { label: "Pahalgam Travel Guide", href: "/blog/pahalgam-travel-guide" },
     ],
   },
   {

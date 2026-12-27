@@ -54,13 +54,28 @@ const nextConfig = {
     ];
   },
 
+  // public/m/ file names are the hash of the picture plus a width, so a name
+  // never points at different bytes and browsers may keep them for good.
+  async headers() {
+    return [{ source: "/m/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+  },
+
   async rewrites() {
-    return [
-      {
-        source: "/tour-packages-from-:city",
-        destination: "/tour-packages-from/:city",
-      },
-    ];
+    return {
+      afterFiles: [
+        {
+          source: "/tour-packages-from-:city",
+          destination: "/tour-packages-from/:city",
+        },
+      ],
+      // Uploaded pictures are exported to public/m/ at build time
+      // (scripts/export-media.mjs). One uploaded after the last deploy has no
+      // file there yet, so the miss is served from the database instead.
+      fallback: [
+        { source: "/m/:id([a-f0-9]{32})-:w(\\d+).webp", destination: "/api/media/:id" },
+        { source: "/m/:id([a-f0-9]{32}).webp", destination: "/api/media/:id" },
+      ],
+    };
   },
 };
 

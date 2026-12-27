@@ -25,7 +25,7 @@ function stopPropagation(event) {
   event.stopPropagation();
 }
 
-export default function TourPackageCard({ item }) {
+export default function TourPackageCard({ item, priority = false }) {
   const image = item.image || getDestinationImage(item.title);
 
   return (
@@ -40,6 +40,7 @@ export default function TourPackageCard({ item }) {
           alt={item.imageAlt || item.title}
           className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           fill
+          priority={priority}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />

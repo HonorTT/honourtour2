@@ -87,6 +87,17 @@ export default async function TransportRoutePage({ params }) {
             <p className="mt-2 max-w-[760px] text-[13px] leading-[1.7] text-slate-300">
               {route.description}
             </p>
+
+            {/* Routes into the valley point to the full travel guide. */}
+            {route.to === "Srinagar" && (
+              <p className="mt-2 max-w-[760px] text-[13px] leading-[1.7] text-slate-300">
+                Planning the whole trip? Read{" "}
+                <Link href="/blog/how-to-reach-kashmir" className="font-semibold text-[#5EEAD4] underline underline-offset-2">
+                  how to reach Kashmir
+                </Link>{" "}
+                by flight, train or road.
+              </p>
+            )}
           </div>
         </section>
 

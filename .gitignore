@@ -53,3 +53,6 @@ enquiry-spam-backup.json
 
 # local snapshot taken before the Kashmir-first homepage rewrite
 homepage-content-backup.json
+
+# uploaded pictures exported at build time (scripts/export-media.mjs)
+/public/m/
