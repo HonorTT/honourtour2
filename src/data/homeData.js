@@ -89,11 +89,6 @@ export const homeData = {
         description: "Carefully researched itineraries designed to maximize your travel experience.",
         icon: "Map",
       },
-      {
-        title: "To and fro airfare",
-        description: "Selected group tours include airfare with convenient joining and leaving options.",
-        icon: "Plane",
-      },
     ],
   },
   faq: {

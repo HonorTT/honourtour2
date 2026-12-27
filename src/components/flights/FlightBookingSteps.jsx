@@ -3,8 +3,8 @@ import { Plane, MapPin, Users, CircleCheck } from "lucide-react";
 const steps = [
   {
     icon: Plane,
-    title: "Group Tours with Flights",
-    description: "Many of our group tours include return airfare as part of the package price.",
+    title: "Flights for Your Tour",
+    description: "Our tour packages do not include flights, so we help you book one that matches your tour dates.",
   },
   {
     icon: MapPin,

@@ -317,7 +317,7 @@ export function getRouteFaqs(route) {
     },
     {
       question: `Are flights included in Honor Tour & Travels ${route.to} group tours?`,
-      answer: `Select group tours include return airfare as part of the package, while others offer flexible joining and leaving options so you can book your own ${route.from} to ${route.to} flight.`,
+      answer: `No. Our tour packages do not include flights, so you book your own ${route.from} to ${route.to} flight at a time and fare that suit you. Our team can help you choose one.`,
     },
     {
       question: `Which airlines operate ${route.from} to ${route.to} flights?`,
